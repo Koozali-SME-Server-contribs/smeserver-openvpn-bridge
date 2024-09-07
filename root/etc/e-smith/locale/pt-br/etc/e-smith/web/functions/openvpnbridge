@@ -1,0 +1,452 @@
+<lexicon lang="pt-br">
+	<entry>
+    	<base>FORM_TITLE</base>
+    	<trans>Configuração do daemon OpenVPN Bridged</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_FIRST_PAGE</base>
+    	<trans><![CDATA[Esta página permite que você gerencia o daemon  OpenVPN bridged.Modo Bridged permite aos clientes usando VPN ter um endereço IP na rede local tendo assim acesso a todos recursos nela disponibilizados.<br><br>]]></trans>
+    </entry>
+
+	<entry>
+    	<base>LABEL_STATUS</base>
+    	<trans>Status do Serviço</trans>
+    </entry>
+
+	<entry>
+    	<base>LABEL_AUTH_TYPE</base>
+    	<trans>Modo de autenticação</trans>
+    </entry>
+
+	<entry>
+    	<base>LABEL_IP_POOL</base>
+    	<trans>região de endereços IP</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_RULE_BUTTON</base>
+    	<trans>Gerenciamento de regras de configuração</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_SHOW_CLIENTS_BUTTON</base>
+    	<trans>Mostrar clientes conectados</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_CONFIG_BUTTON</base>
+    	<trans>Configuração do serviço</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_CRT_CONFIG_BUTTON</base>
+    	<trans>Configuração dos certificados</trans>
+    </entry>
+
+	<entry>
+    	<base>LABEL_CRT_STATUS</base>
+    	<trans>Status dos certificados</trans>
+    </entry>
+
+	<entry>
+    	<base>CRT_CONFIG_ERROR</base>
+    	<trans><![CDATA[<span style="color:red">Há um problem com a configuração dos seus certificados, você precisa verificar novamente.</span>]]></trans>
+    </entry>
+
+	<entry>
+    	<base>CRT_CONFIG_OK</base>
+    	<trans><![CDATA[<span style="color:green">Os certificates estão prontos</span>]]></trans>
+    </entry>
+
+	<entry>
+    	<base>CRT_ONLY</base>
+    	<trans>Apenas certificado</trans>
+    </entry>
+
+	<entry>
+    	<base>CRT_WITH_PASS</base>
+    	<trans>Certificado e login/senha</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_RULES_PAGE</base>
+    	<trans><![CDATA[Esta página permite você criar "perfis" de configuração. Dependendo do certificado de um cliente você pode:- Dar-lhe um endereço IP fixo<br> - Configurar um redirecionamento do gateway <br> - Temporariamente bloquear o acesso<br> ]]></trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_RULES</base>
+    	<trans><![CDATA[<b>Perfis Atuais</b>]]></trans>
+    </entry>
+NO_RULE
+	<entry>
+    	<base>NO_RULE</base>
+    	<trans><![CDATA[<b>Não há perfis]]></trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_ADD_RULE_BUTTON</base>
+    	<trans>Adicionar um perfil</trans>
+    </entry>
+
+	<entry>
+    	<base>COMMON_NAME</base>
+    	<trans>Nome Comum</trans>
+    </entry>
+
+	<entry>
+    	<base>IP_ADDRESS</base>
+    	<trans>Endereço IP</trans>
+    </entry>
+
+	<entry>
+    	<base>COMMENT</base>
+    	<trans>Comentário</trans>
+    </entry>
+
+	<entry>
+    	<base>GATEWAY_REDIRECTION</base>
+    	<trans>Gateway de redirecionamento</trans>
+    </entry>
+
+	<entry>
+    	<base>ACCESS</base>
+    	<trans>Acesso</trans>
+    </entry>
+
+	<entry>
+    	<base>MODIFY</base>
+    	<trans>Modificar</trans>
+    </entry>
+
+	<entry>
+    	<base>REMOVE</base>
+    	<trans>Remover</trans>
+    </entry>
+
+	<entry>
+    	<base>DYNAMIC</base>
+    	<trans>Dinâmico</trans>
+    </entry>
+
+	<entry>
+    	<base>ENABLED</base>
+    	<trans>Habilitado</trans>
+    </entry>
+
+	<entry>
+    	<base>DISABLED</base>
+    	<trans>Desabilitado</trans>
+    </entry>
+
+	<entry>
+    	<base>ALLOWED</base>
+    	<trans>Permitido</trans>
+    </entry>
+
+	<entry>
+    	<base>DENIED</base>
+    	<trans>Negado</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_ADD_OR_MODIFY_PAGE</base>
+    	<trans><![CDATA[<b>Criar ou modificar</b>]]></trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_COMMON_NAME</base>
+    	<trans>Entre um nome comum. Se um cliente conecta com um certificado que tem esse nome comum, a configuração correspondente será aplicada.</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_COMMENT</base>
+    	<trans>Entre um comentário (opcional)</trans>
+   </entry>
+
+	<entry>
+    	<base>DESC_RESERVED_IP</base>
+    	<trans>Se você digitar um endereço IP, ele será sempre designado para o cliente conectando com este certificado. Este endereço IP deve ser da sua rede local (mas fora da região da VPN). Assegure-se de que este IP não esteja em uso por outro dispositivo em sua rede.</trans>
+    </entry>
+
+	<entry>
+    	<base>LABEL_RESERVED_IP</base>
+    	<trans>Endereço IP reservado</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_GW_REDIRECTION</base>
+    	<trans><![CDATA[Gateway de redirecionamento encaminhará todo tráfego de seus clientes através da VPN. Isso protegerá seus dados quando eles conectam de redes inseguras como hotspots WiFi. <b>Aviso</b>: habilitando esta opção pode diminuir a velocidade de navegação na internet (tanto para seu cliente quanto para sua rede local)]]></trans>
+    </entry>
+
+	<entry>
+    	<base>LABEL_GW_REDIRECTION</base>
+    	<trans>Gateway de redirecionamento</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_ACCESS</base>
+    	<trans>Você pode bloquear um cliente temporariamente. Isso não oferece uma segurança fore. Se você quer bloquear permanentemente um cliente, você deveria revogar o certificado dele.</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_REMOVE_PAGE</base>
+    	<trans><![CDATA[<b>Você está prestes a remover a seguinte regra:</b>]]></trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_CONNECTED_CLIENTS_PAGE</base>
+    	<trans><![CDATA[Esta página lhe mostrará os clientes realmente conectados]]></trans>
+    </entry>
+
+	<entry>
+    	<base>REFRESH</base>
+    	<trans>Atualizar</trans>
+    </entry>
+
+	<entry>
+    	<base>ERROR_CONNECT_TO_MANAGER</base>
+    	<trans><![CDATA[<b>Ocorreu um erro enquanto conectando ao Gerenciador. Verifique se o serviço está rodando.</b>]]></trans>
+    </entry>
+
+	<entry>
+    	<base>NO_CLIENTS_CONNECTED</base>
+    	<trans><![CDATA[<b>Não há clientes conectados agora.</b>]]></trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_CONFIG_PAGE</base>
+    	<trans>Esta página permite que você configure o serviço</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_STATUS</base>
+    	<trans>Você deseja habilitar o serviço ?</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_AUTH_TYPE</base>
+    	<trans>Escolha o modo de autenticação. "Apenas certificado" pode ser útil se você necessita conectar hosts sem intervenção humana, mas não provê o mesmo nível de segurança que "Certificado E login/senha" </trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_START_POOL</base>
+    	<trans>Você precisa escolher uma região de endereços IP para os clientes VPN. Esta região deve estar dentro da rede local. Por favor, verifique que nenhum IP nesta região esteja sendo usado por outro host. Digite o primeiro endereço IP</trans>
+    </entry>
+
+	<entry>
+    	<base>LABEL_START_POOL</base>
+    	<trans>Primeiro endereço IP</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_END_POOL</base>
+    	<trans>Digite o último endereço IP</trans>
+    </entry>
+
+	<entry>
+    	<base>LABEL_END_POOL</base>
+    	<trans>Último endereço IP</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_CRT_CONFIG_PAGE</base>
+    	<trans><![CDATA[Esta página permite que você configure os arquivos de certificação usados pelo daemon OpenVPN. OpenVPN precisa dos seguintes arquivos <br> - Uma autoridade certificadora (CA). Este certificado é usado para verificar os certificados dos clientes<br> - Um certificado de servidor. Ele será mostrado para o cliente para que este saiba que está se conectando ao seu servidor<br> - A chave secreta associada com o certificado do servidor<br> - Um arquivo de parâmetro Diffie-Helman. Ele permite a troca dinâmica de chave<br> - Uma chave secreta compartilhada. Esta chave permitirá uma autenticação TLS adicional<br>]]></trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_CA_PEM</base>
+    	<trans>Entre o certificado master no formato pem</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_CRT_PEM</base>
+    	<trans>Entre o certificado do servidor no formato pem</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_KEY_PEM</base>
+    	<trans>Entre a chave secreta associada com o certificado do servidor, no formato PEM</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_DH_PEM</base>
+    	<trans>Entrar com os parametros Diffie-Helman</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_TA_PEM</base>
+    	<trans>Entrar com a chave estática compartilhada. Esta chave será usada para uma autenticação adicional. Esta chave é opcional mas pode aumentar a segurança.</trans>
+    </entry>
+
+	<entry>
+    	<base>SUCCESS</base>
+    	<trans>As novas configurações foram salvas</trans>
+    </entry>
+
+	<entry>
+    	<base>NOT_A_VALID_IP</base>
+    	<trans>Você precisa digitar um endereço IP válido</trans>
+    </entry>
+
+	<entry>
+    	<base>NOT_IN_LOCAL_NET</base>
+    	<trans>Você deve digitar um endereço IP de sua rede local</trans>
+    </entry>
+
+	<entry>
+    	<base>SHOW_SAMPLE_CONFIG</base>
+    	<trans>Mostrar um arquivo de configuração do cliente que funcione</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_DISPLAY_CLIENT_CONF</base>
+    	<trans><![CDATA[Este é um exemplo de arquivo de configuração para ser usado em clientes.Você também deve baixar o arquivo de certificação no formato # PKCS12 (o qual contém o certificado CA, o certificado do usuário e a chave secreta do usuário).<br>]]></trans>
+    </entry>
+
+	<entry>
+    	<base>REAL_IP</base>
+    	<trans>Endereço IP real</trans>
+    </entry>
+
+	<entry>
+    	<base>VIRTUAL_IP</base>
+    	<trans>Endereço IP VPN</trans>
+    </entry>
+
+	<entry>
+    	<base>SENT</base>
+    	<trans>Bytes enviados</trans>
+    </entry>
+
+	<entry>
+    	<base>RECEIVED</base>
+    	<trans>Bytes recebidos</trans>
+    </entry>
+
+	<entry>
+    	<base>CONNECTED_SINCE</base>
+    	<trans>Conectado desde</trans>
+    </entry>
+
+	<entry>
+    	<base>DISCONNECT</base>
+    	<trans>Desconectado</trans>
+    </entry>
+
+	<entry>
+    	<base>BAD_VALUE</base>
+    	<trans>Valor incorreto</trans>
+    </entry>
+
+
+	<entry>
+    	<base>CANCELED</base>
+    	<trans>Cancelado</trans>
+    </entry>
+	
+	<entry>
+    	<base>DESC_CLIENT_DISCONECT_PAGE</base>
+    	<trans>Você ira desconectar este usuário. Você tem certeza que deseja continuar?</trans>
+    </entry>
+	
+	<entry>
+    	<base>CLIENT_DISCONNECTED</base>
+    	<trans>O cliente foi desconectado</trans>
+    </entry>
+
+	<entry>
+    	<base>INVALID_CHARS</base>
+    	<trans>"{$string}" contém caracteres proibidos</trans>
+    </entry>
+
+	<entry>
+    	<base>BRIDGE_NOT_ENABLED</base>
+    	<trans><![CDATA[<span style="color:red">O serviço de bridge precisa estar ativado.<br>Os seguintes comandos irão habilitá-lo:<br>db configuration setprop bridge status enabled<br>/etc/init.d/bridge start</span><br><br>]]></trans>
+    </entry>
+
+	<entry>
+    	<base>NOT_A_VALID_URL</base>
+    	<trans>"{$string}" não é uma URL válida</trans>
+    </entry>
+
+	<entry>
+    	<base>DESC_CRL_URL</base>
+    	<trans>Digite a URL para atualizar o CRL. (Se phpki estiver rodando no mesmo servidor, você pode deixar o valor padrão)</trans>
+    </entry>
+
+	<entry>
+    	<base>LABEL_CRL_URL</base>
+    	<trans>URL para atualizar o CRL</trans>
+    </entry>
+
+	<entry>
+    	<base>LABEL_CA_PEM</base>
+    	<trans>Certificado CA</trans>
+    </entry>
+
+	<entry>
+    	<base>LABEL_CRT_PEM</base>
+    	<trans>Certificado do Servidor</trans>
+    </entry>
+
+	<entry>
+    	<base>LABEL_KEY_PEM</base>
+    	<trans>Chave privada do Servidor</trans>
+    </entry>
+
+	<entry>
+    	<base>LABEL_DH_PEM</base>
+    	<trans>Parametros DH</trans>
+    </entry>
+
+	<entry>
+    	<base>LABEL_TA_PEM</base>
+    	<trans>Chave estática</trans>
+    </entry>
+    <entry>
+        <base>DESC_HMAC</base>
+        <trans>HMAC is part of the encryption of the data channel for openvpn (where your data travel) after encryption with the cipher. Default is the insecure SHA1, we suggest you to at least use SHA256. This setting should match on both the server and the client</trans>
+    </entry>
+    <entry>
+        <base>LABEL_HMAC</base>
+        <trans>HMAC algorithm</trans>
+    </entry>
+    <entry>
+        <base>DESC_CIPHER</base>
+        <trans>The cipher used for your data channel for openvpn. The default is to use the insecure BlowFish algorithm. We suggest you the AES-128-CBC or higher. This setting should match on both the server and the client.</trans>
+    </entry>
+    <entry>
+        <base>LABEL_CIPHER</base>
+        <trans>Cipher encryption algorithm</trans>
+    </entry>
+    <entry>
+        <base>LINK</base>
+        <trans>status do login</trans>
+    </entry>
+    <entry>
+        <base>UP</base>
+        <trans>Up</trans>
+    </entry>
+    <entry>
+        <base>SYSTEMD_RETURNED</base>
+        <trans>Systemd returned service as</trans>
+    </entry>
+    <entry>
+        <base>CHANGEME_INSECURE</base>
+        <trans>Please change this insecure parameter</trans>
+    </entry>
+    <entry>
+        <base>SUGGESTED</base>
+        <trans>Valor atual</trans>
+    </entry>
+    <entry>
+        <base>DEFAULT</base>
+        <trans>Padrão</trans>
+    </entry>
+    <entry>
+        <base>ERROR</base>
+        <trans>Erro</trans>
+    </entry>
+
+</lexicon>

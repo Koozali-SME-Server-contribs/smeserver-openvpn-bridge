@@ -1,0 +1,4 @@
+PERMS=0600
+UID="root"
+GID="root"
+

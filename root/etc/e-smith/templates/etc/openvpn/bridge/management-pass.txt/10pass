@@ -1,0 +1,7 @@
+{
+	my $management = ${'openvpn-bridge'}{'management'} || 'localhost:11194:password';
+    my @param = split(/:/,$management);
+    my $pass = $param[2];
+    $OUT = "$pass";
+
+}

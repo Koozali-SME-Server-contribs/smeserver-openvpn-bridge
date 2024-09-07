@@ -1,0 +1,8 @@
+# Drop down privileges
+user nobody
+group nobody
+chroot /etc/openvpn/bridge
+
+persist-key
+persist-tun
+

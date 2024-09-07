@@ -1,0 +1,7 @@
+# Management interface
+{
+    my $management = ${'openvpn-bridge'}{'management'} || 'localhost:11194:password';
+    my ($host,$port,$pass) = split(/:/,$management);
+    $OUT ="management $host $port management-pass.txt\n";
+
+}

@@ -1,0 +1,9 @@
+# Log
+status-version 2
+status bridge-status.txt
+{
+	my $OUT = '';
+	my $verb = ${'openvpn-bridge'}{verbose} || '3';
+	$OUT .= "verb $verb\n";
+}
+log-append /var/log/openvpn-bridge/openvpn-bridge.log

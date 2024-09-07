@@ -1,0 +1,7 @@
+{
+my $url = ${'openvpn-bridge'}{'CrlUrl'} || '';
+if ($url =~ /^http(s)?:\/\/.*$/){
+	$OUT .= "# Update OpenVPN bridge's CRL\n";
+	$OUT .= "5 * * * * root /etc/e-smith/events/actions/openvpn-bridge-update-crl 2>&1 /dev/null\n";
+}
+}

@@ -1,0 +1,9 @@
+# Server mode
+{
+    my $OUT = '';
+    my $ip = $LocalIP;
+    my $netmask = $LocalNetmask;
+    my $min = ${'openvpn-bridge'}{startPool} || '';
+    my $max = ${'openvpn-bridge'}{endPool} || '';
+    $OUT = "server-bridge $ip $netmask $min $max\n";
+}
