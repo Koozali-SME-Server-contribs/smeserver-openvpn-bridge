@@ -6,7 +6,7 @@ Summary: OpenVPN, a strong VPN solution build over SSL, pre-configured for bridg
 %define name smeserver-openvpn-bridge
 Name: %{name}
 %define version 2.1
-%define release 24
+%define release 25
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -17,10 +17,10 @@ Source: %{name}-%{version}.tar.xz
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
 BuildArchitectures: noarch
 
-BuildRequires: e-smith-devtools
+BuildRequires: smeserver-devtools
 
 Provides: perl(esmith::FormMagick::Panel::openvpnbridge)
-Requires: e-smith-base
+Requires: smeserver-base
 Requires: openvpn
 Requires: smeserver-bridge-interface
 Requires: perl(Net::OpenVPN::Manage)
@@ -32,6 +32,9 @@ This package contains all the needed scripts and templates
 to have a full working openvpn server running in bridge mode.
 
 %changelog
+* Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 2.1-25.sme
+- Fix e-smith references in smeserver-openvpn-bridge [SME: 12732]
+
 * Sat Sep 07 2024 cvs2git.sh aka Brian Read <brianr@koozali.org> 2.1-24.sme
 - Roll up patches and move to git repo [SME: 12338]
 
