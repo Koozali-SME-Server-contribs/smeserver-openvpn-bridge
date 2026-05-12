@@ -1,1 +1,1 @@
-http://localhost:940/phpki/index.php?stage=dl_crl_pem
+http://localhost:940/phpki/dl_crl_pem.php

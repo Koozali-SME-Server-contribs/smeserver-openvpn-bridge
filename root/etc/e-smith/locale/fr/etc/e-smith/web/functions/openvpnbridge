@@ -414,7 +414,7 @@ NO_RULE
     </entry>
     <entry>
         <base>DESC_CIPHER</base>
-        <trans>Le chiffrement (cipher) utilisé pour votre canal de données pour openvpn. La valeur par défaut est d'utiliser l'algorithme BlowFish non sécurisé. Nous vous suggérons l'AES-128-CBC ou supérieur. Ce paramètre doit correspondre à la fois sur le serveur et sur le client.</trans>
+        <trans>Le chiffrement (cipher) utilisé pour votre canal de données pour openvpn. La valeur par défaut est d'utiliser l'algorithme BlowFish non sécurisé. Nous vous suggérons l'AES-256-GCM ou supérieur. Ce paramètre doit correspondre à la fois sur le serveur et sur le client.</trans>
     </entry>
     <entry>
         <base>LABEL_CIPHER</base>

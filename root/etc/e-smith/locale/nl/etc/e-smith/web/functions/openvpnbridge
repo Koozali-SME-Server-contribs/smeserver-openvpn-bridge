@@ -414,7 +414,7 @@ NO_RULE
     </entry>
     <entry>
         <base>DESC_CIPHER</base>
-        <trans>The cipher used for your data channel for openvpn. The default is to use the insecure BlowFish algorithm. We suggest you the AES-128-CBC or higher. This setting should match on both the server and the client.</trans>
+        <trans>The cipher used for your data channel for openvpn. The default is to use the insecure BlowFish algorithm. We suggest you the AES-256-GCM or higher. This setting should match on both the server and the client.</trans>
     </entry>
     <entry>
         <base>LABEL_CIPHER</base>

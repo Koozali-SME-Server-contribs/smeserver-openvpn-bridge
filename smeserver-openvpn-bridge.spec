@@ -6,7 +6,7 @@ Summary: OpenVPN, a strong VPN solution build over SSL, pre-configured for bridg
 %define name smeserver-openvpn-bridge
 Name: %{name}
 %define version 2.1
-%define release 25
+%define release 26
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -32,6 +32,12 @@ This package contains all the needed scripts and templates
 to have a full working openvpn server running in bridge mode.
 
 %changelog
+* Tue May 12 2026 Jean-Philippe Pialasse <jpp@koozali.org> 2.1-26.sme
+- set default Cipher to AES-256-GCM [SME: 13124]
+- LZO disabled by default [SME: 13122]
+- ns-cert-type server to remote-cert-tls server [SME: 12500]
+- dns resolution in jail
+
 * Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 2.1-25.sme
 - Fix e-smith references in smeserver-openvpn-bridge [SME: 12732]
 

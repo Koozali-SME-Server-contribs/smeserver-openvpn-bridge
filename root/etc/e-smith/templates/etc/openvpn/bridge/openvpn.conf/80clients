@@ -3,7 +3,8 @@
     my $OUT = '';
     my $maxClient = ${'openvpn-bridge'}{maxClients} || '20';
     my $clientToClient = ${'openvpn-bridge'}{clientToClient} || 'disabled';
-    my $compLzo = ${'openvpn-bridge'}{compLzo} || 'enabled';
+    # SME11 new default to LZO disabled as it is insecure 
+    my $compLzo = ${'openvpn-bridge'}{compLzo} || 'disabled';
     my $configRequired = ${'openvpn-bridge'}{ConfigRequired} || 'disabled';
 
     if ($clientToClient eq 'enabled'){

@@ -168,6 +168,10 @@ __DATA__
             <label>LABEL_CIPHER</label>
         </field>
 
+        <field type="select" id="Compression" value="get_current_compression()" options="'disabled' => 'DISABLED', 'enabled' => 'ENABLED'">
+            <description>DESC_COMP</description>
+            <label>LABEL_COMP</label>
+        </field>
 
         <subroutine src="print_button('SAVE')" />
     </page>

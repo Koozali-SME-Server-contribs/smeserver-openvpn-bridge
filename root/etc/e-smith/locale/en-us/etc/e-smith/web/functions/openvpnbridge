@@ -430,7 +430,7 @@ that none IP address in this range is used by another host. Enter the first IP A
     </entry>
     <entry>
         <base>DESC_CIPHER</base>
-        <trans>The cipher used for your data channel for openvpn. The default is to use the insecure BlowFish algorithm. We suggest you the AES-128-CBC or higher. This setting should match on both the server and the client.</trans>
+        <trans>The cipher used for your data channel for openvpn. The default is to use the insecure BlowFish algorithm. We suggest you the AES-256-GCM or higher. This setting should match on both the server and the client.</trans>
     </entry>
     <entry>
         <base>LABEL_CIPHER</base>
@@ -463,6 +463,15 @@ that none IP address in this range is used by another host. Enter the first IP A
     <entry>
         <base>ERROR</base>
         <trans>Error</trans>
+    </entry>
+    <entry>
+        <base>DESC_COMP</base>
+        <trans>Compression using LZO was a standard to ease vpn usage,but it is known to be a security risk. new standard is to disable it.
+You should only enable it if the other point requires it and you have no way to have it disabled</trans>
+    </entry>
+    <entry>
+        <base>LABEL_COMP</base>
+        <trans>LZO compression</trans>
     </entry>
 
 </lexicon>

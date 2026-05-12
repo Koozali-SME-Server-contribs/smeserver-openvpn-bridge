@@ -70,6 +70,17 @@ sub get_status{
     }
 }
 
+sub get_current_compression{
+    my ($fm) = @_;
+    my $comp = get_prop('','compLzo','disabled');
+    if ($comp eq 'enabled'){
+        return $fm->localise('ENABLED');
+    }
+    else{
+        return $fm->localise('DISABLED');
+    }
+}
+
 # Retourne le mode d'authentification
 sub get_auth_type{
     my ($fm) = @_;
@@ -102,6 +113,7 @@ sub apply_settings{
     $config_db->set_prop('openvpn-bridge', 'userAuth', $q->param("auth_type"));
     $config_db->set_prop('openvpn-bridge', 'startPool', $q->param("start_pool"));
     $config_db->set_prop('openvpn-bridge', 'endPool', $q->param("end_pool"));
+    $config_db->set_prop('openvpn-bridge', 'compLzo', $q->param("Compression"));
     if ($q->param("hmac") eq 'SHA1') {
         my $tmpk = $config_db->get('openvpn-bridge');
         $tmpk->delete_prop('HMAC');
@@ -584,7 +596,7 @@ sub print_client_config{
     $fic .= "tls-client\n";
     $fic .= "tls-auth takey.pem 1\n"
         if (( -e "$privdir/takey.pem")&&( !-z "$privdir/takey.pem"));
-    $fic .= "ns-cert-type server\n\n";
+    $fic .= "remote-cert-tls server\n\n";
     $fic .= "cipher $cipher\n" if (($cipher ne '') && ($cipher ne 'auto'));
     $fic .= "auth $hmac\n" if (($hmac ne '') && ($hmac ne 'auto'));
     $fic .= "\n";
@@ -903,7 +915,7 @@ openvpn --show-digests | egrep 'digest size' | awk {'print "'\''" $1 "'\'' => '\
 =cut
 sub get_current_cipher{
     my ($self) = @_;
-    my $cvpn= $config_db->get('openvpn-bridge') or return "AES-128-CBC";
+    my $cvpn= $config_db->get('openvpn-bridge') or return "AES-256-GCM";
     return "BF-CBC" unless defined $cvpn->prop('Cipher');
     return $cvpn->prop('Cipher') ;
 }
@@ -946,7 +958,7 @@ sub get_ciphers_options{
    my $translate = $self->localise('DEFAULT');
    my $suggested = $self->localise('SUGGESTED');
    my %options= (
-    'AES-128-CBC' => 'AES-128-CBC (128 key, 128 block)'.": $suggested",
+    'AES-128-CBC' => 'AES-128-CBC (128 key, 128 block)',
     'AES-128-CFB' => 'AES-128-CFB (128 key, 128 block)',
     'AES-128-CFB1' => 'AES-128-CFB1 (128 key, 128 block)',
     'AES-128-CFB8' => 'AES-128-CFB8 (128 key, 128 block)',
@@ -962,7 +974,7 @@ sub get_ciphers_options{
     'AES-256-CFB' => 'AES-256-CFB (256 key, 128 block)',
     'AES-256-CFB1' => 'AES-256-CFB1 (256 key, 128 block)',
     'AES-256-CFB8' => 'AES-256-CFB8 (256 key, 128 block)',
-    'AES-256-GCM' => 'AES-256-GCM (256 key, 128 block)',
+    'AES-256-GCM' => 'AES-256-GCM (256 key, 128 block)'.": $suggested",
     'AES-256-OFB' => 'AES-256-OFB (256 key, 128 block)',
     'CAMELLIA-128-CBC' => 'CAMELLIA-128-CBC (128 key, 128 block)',
     'CAMELLIA-128-CFB' => 'CAMELLIA-128-CFB (128 key, 128 block)',

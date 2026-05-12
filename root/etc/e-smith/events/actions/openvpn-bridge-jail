@@ -4,3 +4,4 @@
 
 #be sure we have the needed timezone
 /bin/cp -L /etc/localtime  /etc/openvpn/bridge/etc
+/bin/cp -L /etc/resolv.conf /etc/openvpn/bridge/etc
