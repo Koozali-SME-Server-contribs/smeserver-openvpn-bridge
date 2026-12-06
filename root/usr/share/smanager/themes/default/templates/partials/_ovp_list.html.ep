@@ -1,0 +1,84 @@
+<div id='ovp_list'>
+
+  <p><%= l 'ovp_DESC_FIRST_PAGE' %><br></p>
+
+  <p><span class=label>
+      %= l 'ovp_LABEL_STATUS'
+    </span>
+    %= $ovp_datas->{status}
+    <br></p>
+
+  <p><span class=label>
+      %= l 'ovp_LINK'
+    </span>
+    %= $ovp_datas->{link}
+    <br></p>
+
+  <p><span class=label>
+      %= l 'ovp_LABEL_AUTH_TYPE'
+    </span>
+    %= $ovp_datas->{auth_type}
+    <br></p>
+
+  <p><span class=label>
+      %= l 'ovp_LABEL_IP_POOL'
+    </span>
+    %= $ovp_datas->{ip_pool}
+    <br></p>
+
+  <p><span class=label>
+      %= l 'ovp_LABEL_CRT_STATUS'
+    </span>
+    %= $ovp_datas->{crt_status}
+    <br></p>
+
+  <p><span class=label>
+      %= l 'ovp_LABEL_HMAC'
+    </span>
+    % if ($ovp_datas->{hmac} !~ /(512|256|384|224)$/) {
+      <span class='sme-error'><%= l 'ovp_CHANGEME_INSECURE' %>: <%= $ovp_datas->{hmac} %></span>
+    % } else {
+      %= $ovp_datas->{hmac}
+    % }
+    <br></p>
+
+  <p><span class=label>
+      %= l 'ovp_LABEL_CIPHER'
+    </span>
+    % if ($ovp_datas->{cipher} !~ /(128|192|256|512|SEED)/) {
+      <span class='sme-error'><%= l 'ovp_CHANGEME_INSECURE' %>: <%= $ovp_datas->{cipher} %></span>
+    % } else {
+      %= $ovp_datas->{cipher}
+    % }
+    <br></p>
+
+  <hr class='sectionbar'/>
+
+  %= form_for 'openvpnbridge' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'RUL'
+    %= submit_button l('ovp_DESC_RULE_BUTTON'), class => 'action'
+  % end
+
+  %= form_for 'openvpnbridge' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'CNF'
+    %= submit_button l('ovp_SHOW_SAMPLE_CONFIG'), class => 'action'
+  % end
+
+  %= form_for 'openvpnbridge' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'CLT'
+    %= submit_button l('ovp_DESC_SHOW_CLIENTS_BUTTON'), class => 'action'
+  % end
+
+  <hr class='sectionbar'/>
+
+  %= form_for 'openvpnbridge' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'CFG'
+    %= submit_button l('ovp_DESC_CONFIG_BUTTON'), class => 'action'
+  % end
+
+  %= form_for 'openvpnbridge' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'CRT'
+    %= submit_button l('ovp_DESC_CRT_CONFIG_BUTTON'), class => 'action'
+  % end
+
+</div>

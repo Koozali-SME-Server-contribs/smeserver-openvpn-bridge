@@ -1,0 +1,21 @@
+<div id='ovp_disc'>
+
+  <p><%= l 'ovp_DESC_CLIENT_DISCONECT_PAGE' %><br></p>
+
+  %= form_for 'openvpnbridge2' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'DSC'
+    %= hidden_field 'common_name' => $ovp_datas->{common_name}
+
+    <p>
+      <span class=label>
+        %= l 'ovp_COMMON_NAME'
+      </span><span class=data>
+        %= $ovp_datas->{common_name}
+      </span>
+    </p>
+
+    %= submit_button l('CANCEL'), name => 'cancel', class => 'action'
+    %= submit_button l('ovp_DISCONNECT'), name => 'disconnect', class => 'action'
+  % end
+
+</div>

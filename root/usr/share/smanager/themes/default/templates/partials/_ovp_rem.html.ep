@@ -1,0 +1,29 @@
+<div id='ovp_rem'>
+
+  <p><b><%= l 'ovp_DESC_REMOVE_PAGE' %></b><br></p>
+
+  %= form_for 'openvpnbridge2' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'REM'
+    %= hidden_field 'common_name' => $ovp_datas->{common_name}
+
+    <p>
+      <span class=label>
+        %= l 'ovp_COMMON_NAME'
+      </span><span class=data>
+        %= $ovp_datas->{common_name}
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovp_COMMENT'
+      </span><span class=data>
+        %= $ovp_datas->{comment}
+      </span>
+    </p>
+
+    %= submit_button l('CANCEL'), name => 'cancel', class => 'action'
+    %= submit_button l('REMOVE'), name => 'remove', class => 'action'
+  % end
+
+</div>

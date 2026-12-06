@@ -1,0 +1,73 @@
+<div id='ovp_rule'>
+
+  <p><%= l 'ovp_DESC_ADD_OR_MODIFY_PAGE' %><br></p>
+
+  %= form_for 'openvpnbridge2' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'NRM'
+    %= hidden_field 'form_action' => $ovp_datas->{action}
+
+    % if ($ovp_datas->{action} eq 'modify') {
+    <p>
+      <span class=label>
+        %= l 'ovp_COMMON_NAME'
+      </span><span class=data>
+        %= $ovp_datas->{common_name}
+        %= hidden_field 'common_name' => $ovp_datas->{common_name}
+      </span>
+    </p>
+    % } else {
+    <p><%= l 'ovp_DESC_COMMON_NAME' %><br></p>
+    <p>
+      <span class=label>
+        %= l 'ovp_COMMON_NAME'
+      </span><span class=data>
+        % param 'common_name' => $ovp_datas->{common_name} unless param 'common_name';
+        %= text_field 'common_name', class => 'input';
+      </span>
+    </p>
+    % }
+
+    <p>
+      <span class=label>
+        %= l 'ovp_COMMENT'
+      </span><span class=data>
+        % param 'comment' => $ovp_datas->{comment} unless param 'comment';
+        %= text_field 'comment', class => 'input';
+        <br><span class="description"><%= l 'ovp_DESC_COMMENT' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovp_LABEL_RESERVED_IP'
+      </span><span class=data>
+        % param 'reserved_ip' => $ovp_datas->{reserved_ip} unless param 'reserved_ip';
+        %= text_field 'reserved_ip', class => 'input';
+        <br><span class="description"><%= l 'ovp_DESC_RESERVED_IP' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovp_LABEL_GW_REDIRECTION'
+      </span><span class=data>
+        % param 'gw_redirection' => $ovp_datas->{gw_redirect} unless param 'gw_redirection';
+        %= select_field 'gw_redirection' => [ [ ( l 'ENABLED' ) => 'enabled' ], [ ( l 'DISABLED' ) => 'disabled' ] ], class => 'input';
+        <br><span class="description"><%= l 'ovp_DESC_GW_REDIRECTION' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovp_ACCESS'
+      </span><span class=data>
+        % param 'access' => $ovp_datas->{access} unless param 'access';
+        %= select_field 'access' => [ [ ( l 'ALLOWED' ) => 'allowed' ], [ ( l 'DENIED' ) => 'denied' ] ], class => 'input';
+        <br><span class="description"><%= l 'ovp_DESC_ACCESS' %></span>
+      </span>
+    </p>
+
+    %= submit_button l('SAVE'), class => 'action'
+  % end
+
+</div>

@@ -6,7 +6,7 @@ Summary: OpenVPN, a strong VPN solution build over SSL, pre-configured for bridg
 %define name smeserver-openvpn-bridge
 Name: %{name}
 %define version 2.1
-%define release 26
+%define release 27
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -32,6 +32,12 @@ This package contains all the needed scripts and templates
 to have a full working openvpn server running in bridge mode.
 
 %changelog
+* Sun Dec 06 2026 Vibe Code (Mistral AI) <noreply@koozali.org> 2.1-27.sme
+- add Server Manager 2 (smanager) panel using Mojolicious
+- panel ported from FormMagick CGI to SrvMngr::Controller::Openvpnbridge
+- templates, partials and lexicon files added under /usr/share/smanager
+- keep legacy FormMagick panel unchanged
+
 * Tue May 12 2026 Jean-Philippe Pialasse <jpp@koozali.org> 2.1-26.sme
 - set default Cipher to AES-256-GCM [SME: 13124]
 - LZO disabled by default [SME: 13122]

@@ -1,0 +1,81 @@
+<div id='ovp_cfg'>
+
+  <p><%= l 'ovp_DESC_CONFIG_PAGE' %><br></p>
+
+  %= form_for 'openvpnbridge2' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'CFG'
+
+    <p>
+      <span class=label>
+        %= l 'ovp_LABEL_STATUS'
+      </span><span class=data>
+        % param 'status' => $ovp_datas->{status} unless param 'status';
+        %= select_field 'status' => [ [ ( l 'ENABLED' ) => 'enabled' ], [ ( l 'DISABLED' ) => 'disabled' ] ], class => 'input';
+        <br><span class="description"><%= l 'ovp_DESC_STATUS' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovp_LABEL_AUTH_TYPE'
+      </span><span class=data>
+        % param 'auth_type' => $ovp_datas->{auth_type} unless param 'auth_type';
+        %= select_field 'auth_type' => [ [ ( l 'ovp_CRT_ONLY' ) => 'CrtOnly' ], [ ( l 'ovp_CRT_WITH_PASS' ) => 'CrtWithPass' ] ], class => 'input';
+        <br><span class="description"><%= l 'ovp_DESC_AUTH_TYPE' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovp_LABEL_START_POOL'
+      </span><span class=data>
+        % param 'start_pool' => $ovp_datas->{start_pool} unless param 'start_pool';
+        %= text_field 'start_pool', class => 'input';
+        <br><span class="description"><%= l 'ovp_DESC_START_POOL' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovp_LABEL_END_POOL'
+      </span><span class=data>
+        % param 'end_pool' => $ovp_datas->{end_pool} unless param 'end_pool';
+        %= text_field 'end_pool', class => 'input';
+        <br><span class="description"><%= l 'ovp_DESC_END_POOL' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovp_LABEL_HMAC'
+      </span><span class=data>
+        % param 'hmac' => $ovp_datas->{hmac} unless param 'hmac';
+        %= select_field 'hmac' => [ map { [ $_ => $_ ] } ( 'whirlpool', 'SHA512', 'SHA384', 'SHA256', 'SHA224', 'SHA1', 'SHA', 'RIPEMD160', 'MD5', 'MD4' ) ], class => 'input';
+        <br><span class="description"><%= l 'ovp_DESC_HMAC' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovp_LABEL_CIPHER'
+      </span><span class=data>
+        % param 'cipher' => $ovp_datas->{cipher} unless param 'cipher';
+        %= select_field 'cipher' => [ map { [ $_ => $_ ] } ( 'AES-256-GCM', 'AES-256-CBC', 'AES-256-CFB', 'AES-256-CFB1', 'AES-256-CFB8', 'AES-256-OFB', 'AES-192-GCM', 'AES-192-CBC', 'AES-192-CFB', 'AES-192-CFB1', 'AES-192-CFB8', 'AES-192-OFB', 'AES-128-GCM', 'AES-128-CBC', 'AES-128-CFB', 'AES-128-CFB1', 'AES-128-CFB8', 'AES-128-OFB', 'CAMELLIA-256-CBC', 'CAMELLIA-256-CFB', 'CAMELLIA-256-CFB1', 'CAMELLIA-256-CFB8', 'CAMELLIA-256-OFB', 'CAMELLIA-192-CBC', 'CAMELLIA-192-CFB', 'CAMELLIA-192-CFB1', 'CAMELLIA-192-CFB8', 'CAMELLIA-192-OFB', 'CAMELLIA-128-CBC', 'CAMELLIA-128-CFB', 'CAMELLIA-128-CFB1', 'CAMELLIA-128-CFB8', 'CAMELLIA-128-OFB', 'SEED-CBC', 'SEED-CFB', 'SEED-OFB', 'BF-CBC' ) ], class => 'input';
+        <br><span class="description"><%= l 'ovp_DESC_CIPHER' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovp_LABEL_COMP'
+      </span><span class=data>
+        % param 'Compression' => $ovp_datas->{comp} unless param 'Compression';
+        %= select_field 'Compression' => [ [ ( l 'DISABLED' ) => 'disabled' ], [ ( l 'ENABLED' ) => 'enabled' ] ], class => 'input';
+        <br><span class="description"><%= l 'ovp_DESC_COMP' %></span>
+      </span>
+    </p>
+
+    %= submit_button l('SAVE'), class => 'action'
+  % end
+
+</div>

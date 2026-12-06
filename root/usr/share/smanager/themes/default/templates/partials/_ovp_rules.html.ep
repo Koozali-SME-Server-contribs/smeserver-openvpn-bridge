@@ -1,0 +1,51 @@
+<div id='ovp_rules'>
+
+  <p><%= l 'ovp_DESC_RULES_PAGE' %><br></p>
+
+  %= form_for 'openvpnbridge2' => (method => 'POST') => begin
+    %= hidden_field 'trt' => 'NRM'
+    %= submit_button l('ovp_DESC_ADD_RULE_BUTTON'), class => 'action'
+  % end
+
+  <p><b><%= l 'ovp_DESC_RULES' %></b><br></p>
+
+  % if ( scalar @$rules == 0 ) {
+    <b><%= l 'ovp_NO_RULE' %></b>
+  % } else {
+  <table class="sme-border"><tbody>
+      <tr>
+        <th class='sme-border'>
+          %= l 'ovp_COMMON_NAME'
+        </th><th class='sme-border'>
+          %= l 'ovp_IP_ADDRESS'
+        </th><th class='sme-border'>
+          %= l 'ovp_COMMENT'
+        </th><th class='sme-border'>
+          %= l 'ovp_GATEWAY_REDIRECTION'
+        </th><th class='sme-border'>
+          %= l 'ovp_ACCESS'
+        </th><th class='sme-border' colspan='2'>
+          %= l 'ACTION'
+        </th>
+      </tr>
+      % foreach my $rule (@$rules) {
+        % my $gw = ($rule->prop('redirectGW') || 'disabled') eq 'enabled' ? l('ovp_ENABLED') : l('ovp_DISABLED');
+        % my $access = ($rule->prop('access') || 'allowed') eq 'allowed' ? l('ovp_ALLOWED') : l('ovp_DENIED');
+        <tr>
+          %= t td => (class => 'sme-border') => $rule->key
+          %= t td => (class => 'sme-border') => ($rule->prop('ip') || l('ovp_DYNAMIC'))
+          %= t td => (class => 'sme-border') => ($rule->prop('comment') || '')
+          %= t td => (class => 'sme-border') => $gw
+          %= t td => (class => 'sme-border') => $access
+          % my $modify =
+          % "<a href='openvpnbridge2?CsrfDef=TOKEN&trt=NRM&action=modify&common_name=" . $rule->key . "'>" . l('MODIFY') . "</a>";
+          <td class='sme-border'><%= $c->render_to_string(inline => $modify) %></td>
+          % my $remove =
+          % "<a href='openvpnbridge2?CsrfDef=TOKEN&trt=REM&common_name=" . $rule->key . "'>" . l('REMOVE') . "</a>";
+          <td class='sme-border'><%= $c->render_to_string(inline => $remove) %></td>
+        </tr>
+      % }
+  </tbody></table>
+  % }
+
+</div>

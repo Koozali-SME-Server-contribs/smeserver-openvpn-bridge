@@ -1,0 +1,41 @@
+% layout 'default', title => "Sme server 2 - openvpnbridge";
+
+% content_for 'module' => begin
+<div id='module' class='module openvpnbridge-panel'>
+
+    % if (config->{debug} == 1) {
+	<p>
+	%= dumper $c->current_route
+	%= dumper $ovp_datas
+	</p>
+    % }
+    % if ( stash 'error' ) {
+    	<br><div class=sme-error>
+    	%= $c->render_to_string(inline => stash 'error')
+	</div>
+    %}
+
+    <h1><%= $title%></h1>
+
+    % if ($ovp_datas->{trt} eq 'CFG') {
+	%= include 'partials/_ovp_cfg'
+    %} elsif ($ovp_datas->{trt} eq 'RUL') {
+	%= include 'partials/_ovp_rules'
+    %} elsif ($ovp_datas->{trt} eq 'NRM') {
+	%= include 'partials/_ovp_rule'
+    %} elsif ($ovp_datas->{trt} eq 'REM') {
+	%= include 'partials/_ovp_rem'
+    %} elsif ($ovp_datas->{trt} eq 'CLT') {
+	%= include 'partials/_ovp_clients'
+    %} elsif ($ovp_datas->{trt} eq 'DSC') {
+	%= include 'partials/_ovp_disc'
+    %} elsif ($ovp_datas->{trt} eq 'CRT') {
+	%= include 'partials/_ovp_crt'
+    %} elsif ($ovp_datas->{trt} eq 'CNF') {
+	%= include 'partials/_ovp_conf'
+    %} else {
+	%= include 'partials/_ovp_list'
+    %}
+
+</div>
+%end
