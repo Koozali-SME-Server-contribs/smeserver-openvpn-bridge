@@ -2,7 +2,7 @@
 
   <p><%= l 'ovp_DESC_CLIENT_DISCONECT_PAGE' %><br></p>
 
-  %= form_for 'openvpnbridge2' => (method => 'POST') => begin
+  %= form_for '/openvpnbridge2' => (method => 'POST') => begin
     %= hidden_field 'trt' => 'DSC'
     %= hidden_field 'common_name' => $ovp_datas->{common_name}
 

@@ -1,6 +1,6 @@
 <div id='ovp_conf'>
 
-  <p><%= l 'ovp_DESC_DISPLAY_CLIENT_CONF' %><br></p>
+  <p><%= $c->ovp_txt(l 'ovp_DESC_DISPLAY_CLIENT_CONF') %><br></p>
 
   %= text_area 'config_file' => (readonly => 'readonly', rows => 30, cols => 100) => begin
 <%= $ovp_datas->{conf} %>

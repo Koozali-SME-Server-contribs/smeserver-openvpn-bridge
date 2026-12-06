@@ -1,6 +1,6 @@
 <div id='ovp_list'>
 
-  <p><%= l 'ovp_DESC_FIRST_PAGE' %><br></p>
+  <p><%= $c->ovp_txt(l 'ovp_DESC_FIRST_PAGE') %><br></p>
 
   <p><span class=label>
       %= l 'ovp_LABEL_STATUS'
@@ -32,7 +32,7 @@
     % if ($ovp_datas->{crt_ok}) {
       %= $ovp_datas->{crt_status}
     % } else {
-      <span class='sme-error'><%= $ovp_datas->{crt_status} %></span>
+      <span class='ovp-error'><%= $c->ovp_txt($ovp_datas->{crt_status}) %></span>
     % }
     <br></p>
 
@@ -40,7 +40,7 @@
       %= l 'ovp_LABEL_HMAC'
     </span>
     % if ($ovp_datas->{hmac} !~ /(512|256|384|224)$/) {
-      <span class='sme-error'><%= l 'ovp_CHANGEME_INSECURE' %>: <%= $ovp_datas->{hmac} %></span>
+      <span class='ovp-error'><%= l 'ovp_CHANGEME_INSECURE' %>: <%= $ovp_datas->{hmac} %></span>
     % } else {
       %= $ovp_datas->{hmac}
     % }
@@ -50,7 +50,7 @@
       %= l 'ovp_LABEL_CIPHER'
     </span>
     % if ($ovp_datas->{cipher} !~ /(128|192|256|512|SEED)/) {
-      <span class='sme-error'><%= l 'ovp_CHANGEME_INSECURE' %>: <%= $ovp_datas->{cipher} %></span>
+      <span class='ovp-error'><%= l 'ovp_CHANGEME_INSECURE' %>: <%= $ovp_datas->{cipher} %></span>
     % } else {
       %= $ovp_datas->{cipher}
     % }

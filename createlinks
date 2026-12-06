@@ -47,6 +47,11 @@ event_link("openvpn-bridge-jail", $event, "03");
 event_link("openvpn-bridge-update", $event, "60");
 #services we need to restart
 safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/openvpn-bridge");
+# for smeserver-manager
+safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/smanager");
+event_link("navigation2-conf", "$event", "80");
+event_link("routes2-conf", "$event", "80");
+event_link("locales2-conf", "$event", "80");
 
 
 use esmith::Build::Backup qw(:all);

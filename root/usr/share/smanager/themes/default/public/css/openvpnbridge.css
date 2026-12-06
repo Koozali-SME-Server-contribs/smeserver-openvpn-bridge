@@ -1,0 +1,9 @@
+/*
+ * openvpnbridge panel specific styles.
+ * Automatically linked by the smanager default layout when this file
+ * exists in the theme public directory (css/<controller>.css).
+ */
+
+.ovp-error {
+	color: red;
+}

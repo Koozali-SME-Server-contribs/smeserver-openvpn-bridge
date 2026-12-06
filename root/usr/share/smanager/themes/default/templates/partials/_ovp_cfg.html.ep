@@ -2,7 +2,7 @@
 
   <p><%= l 'ovp_DESC_CONFIG_PAGE' %><br></p>
 
-  %= form_for 'openvpnbridge2' => (method => 'POST') => begin
+  %= form_for '/openvpnbridge2' => (method => 'POST') => begin
     %= hidden_field 'trt' => 'CFG'
 
     <p>
@@ -31,7 +31,7 @@
       </span><span class=data>
         % param 'start_pool' => $ovp_datas->{start_pool} unless param 'start_pool';
         %= text_field 'start_pool', class => 'input';
-        <br><span class="description"><%= l 'ovp_DESC_START_POOL' %></span>
+        <br><span class="description"><%= $c->ovp_txt(l 'ovp_DESC_START_POOL') %></span>
       </span>
     </p>
 
@@ -71,7 +71,7 @@
       </span><span class=data>
         % param 'Compression' => $ovp_datas->{comp} unless param 'Compression';
         %= select_field 'Compression' => [ [ ( l 'DISABLED' ) => 'disabled' ], [ ( l 'ENABLED' ) => 'enabled' ] ], class => 'input';
-        <br><span class="description"><%= l 'ovp_DESC_COMP' %></span>
+        <br><span class="description"><%= $c->ovp_txt(l 'ovp_DESC_COMP') %></span>
       </span>
     </p>
 

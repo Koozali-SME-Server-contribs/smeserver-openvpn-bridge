@@ -1,8 +1,8 @@
 <div id='ovp_crt'>
 
-  <p><%= l 'ovp_DESC_CRT_CONFIG_PAGE' %><br></p>
+  <p><%= $c->ovp_txt(l 'ovp_DESC_CRT_CONFIG_PAGE') %><br></p>
 
-  %= form_for 'openvpnbridge2' => (method => 'POST') => begin
+  %= form_for '/openvpnbridge2' => (method => 'POST') => begin
     %= hidden_field 'trt' => 'CRT'
 
     <p>

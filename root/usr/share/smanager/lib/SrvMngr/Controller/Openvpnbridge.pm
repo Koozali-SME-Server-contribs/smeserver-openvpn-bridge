@@ -15,6 +15,7 @@ package SrvMngr::Controller::Openvpnbridge;
 use strict;
 use warnings;
 use Mojo::Base 'Mojolicious::Controller';
+use Mojo::ByteStream;
 use Locale::gettext;
 use SrvMngr::I18N;
 use SrvMngr qw(theme_list init_session);
@@ -53,6 +54,9 @@ sub do_display {
     my $c         = shift;
     $c->app->log->info($c->log_req);
     my $trt       = ($c->param('trt') || 'LST');
+
+    return $c->main if $trt eq 'LST';
+
     my %ovp_datas = ();
     my $title     = $c->l('ovp_FORM_TITLE');
     $cdb = esmith::ConfigDB::UTF8->open() || die "Couldn't open config DB\n";
@@ -120,6 +124,16 @@ sub do_display {
     $c->stash(title => $title, ovp_datas => \%ovp_datas);
     $c->render(template => 'openvpnbridge');
 } ## end sub do_display
+
+#    return a localized string with literal newlines turned into <br>,
+#    safe for raw output in templates (lexicon strings are plain text)
+sub ovp_txt {
+    my ($c, $txt) = @_;
+    $txt //= '';
+    $txt =~ s/\\n/<br>/g;
+    $txt =~ s/\n/<br>/g;
+    return Mojo::ByteStream->new($txt);
+} ## end sub ovp_txt
 
 sub do_action {
     my $c         = shift;

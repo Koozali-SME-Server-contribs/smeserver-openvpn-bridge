@@ -1,8 +1,8 @@
 <div id='ovp_rules'>
 
-  <p><%= l 'ovp_DESC_RULES_PAGE' %><br></p>
+  <p><%= $c->ovp_txt(l 'ovp_DESC_RULES_PAGE') %><br></p>
 
-  %= form_for 'openvpnbridge2' => (method => 'POST') => begin
+  %= form_for '/openvpnbridge2' => (method => 'POST') => begin
     %= hidden_field 'trt' => 'NRM'
     %= submit_button l('ovp_DESC_ADD_RULE_BUTTON'), class => 'action'
   % end

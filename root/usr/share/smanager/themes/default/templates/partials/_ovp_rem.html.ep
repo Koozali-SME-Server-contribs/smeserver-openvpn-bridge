@@ -2,7 +2,7 @@
 
   <p><b><%= l 'ovp_DESC_REMOVE_PAGE' %></b><br></p>
 
-  %= form_for 'openvpnbridge2' => (method => 'POST') => begin
+  %= form_for '/openvpnbridge2' => (method => 'POST') => begin
     %= hidden_field 'trt' => 'REM'
     %= hidden_field 'common_name' => $ovp_datas->{common_name}
 

@@ -2,7 +2,7 @@
 
   <p><%= l 'ovp_DESC_ADD_OR_MODIFY_PAGE' %><br></p>
 
-  %= form_for 'openvpnbridge2' => (method => 'POST') => begin
+  %= form_for '/openvpnbridge2' => (method => 'POST') => begin
     %= hidden_field 'trt' => 'NRM'
     %= hidden_field 'form_action' => $ovp_datas->{action}
 
