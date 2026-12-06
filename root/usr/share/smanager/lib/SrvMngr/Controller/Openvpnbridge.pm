@@ -42,7 +42,7 @@ sub main {
     $ovp_datas{'link'}       = get_link_status($c);
     $ovp_datas{'auth_type'}  = get_auth_type($c);
     $ovp_datas{'ip_pool'}    = get_ip_pool();
-    $ovp_datas{'crt_status'} = crt_status($c);
+    ($ovp_datas{'crt_status'}, $ovp_datas{'crt_ok'}) = crt_status($c);
     $ovp_datas{'hmac'}       = get_current_hmac();
     $ovp_datas{'cipher'}     = get_current_cipher();
     $c->stash(title => $title, ovp_datas => \%ovp_datas);
@@ -286,11 +286,12 @@ sub get_clients {
 } ## end sub get_clients
 
 #    return the certificates status as a localized string
+#    and a true/false ok flag so the template can pick a css class
 sub crt_status {
     my ($c) = @_;
 
     my $bridge = $cdb->get_prop('bridge', 'status') || 'disabled';
-    return $c->l('ovp_BRIDGE_NOT_ENABLED') unless $bridge eq 'enabled';
+    return ($c->l('ovp_BRIDGE_NOT_ENABLED'), 0) unless $bridge eq 'enabled';
 
     if (
         ((-z "$pubdir/cacert.pem") || (!-e "$pubdir/cacert.pem")) ||
@@ -299,9 +300,9 @@ sub crt_status {
         ((-z "$pubdir/cacrl.pem")  || (!-e "$pubdir/cacrl.pem"))  ||
         ((-z "$pubdir/dh.pem")     || (!-e "$pubdir/dh.pem"))
     ) {
-        return $c->l('ovp_CRT_CONFIG_ERROR');
+        return ($c->l('ovp_CRT_CONFIG_ERROR'), 0);
     } ## end if (((-z "$pubdir/cacert.pem") || (!-e "$pubdir/cacert.pem")) ||...)
-    return $c->l('ovp_CRT_CONFIG_OK');
+    return ($c->l('ovp_CRT_CONFIG_OK'), 1);
 } ## end sub crt_status
 
 #    validate the settings page entries
