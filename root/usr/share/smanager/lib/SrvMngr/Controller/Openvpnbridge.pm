@@ -627,6 +627,20 @@ sub not_in_dhcp_range {
     return 'OK';
 } ## end sub not_in_dhcp_range
 
+#    return the current HMAC algorithm, SHA256 as suggested default
+sub get_current_hmac {
+    my $cvpn = $cdb->get('openvpn-bridge') or return "SHA256";
+    return "SHA1" unless defined $cvpn->prop('HMAC');
+    return $cvpn->prop('HMAC');
+} ## end sub get_current_hmac
+
+#    return the current cipher, AES-256-GCM as suggested default
+sub get_current_cipher {
+    my $cvpn = $cdb->get('openvpn-bridge') or return "AES-256-GCM";
+    return "BF-CBC" unless defined $cvpn->prop('Cipher');
+    return $cvpn->prop('Cipher');
+} ## end sub get_current_cipher
+
 #    check the pool end address is after the start address
 sub end_is_after_start {
     my ($c, $start, $end) = @_;
