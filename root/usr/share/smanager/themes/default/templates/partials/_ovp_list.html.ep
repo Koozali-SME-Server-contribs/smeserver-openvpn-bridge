@@ -30,7 +30,7 @@
       %= l 'ovp_LABEL_CRT_STATUS'
     </span>
     % if ($ovp_datas->{crt_ok}) {
-      %= $ovp_datas->{crt_status}
+      <span class='ovp-ok'><%= $ovp_datas->{crt_status} %></span>
     % } else {
       <span class='ovp-error'><%= $c->ovp_txt($ovp_datas->{crt_status}) %></span>
     % }

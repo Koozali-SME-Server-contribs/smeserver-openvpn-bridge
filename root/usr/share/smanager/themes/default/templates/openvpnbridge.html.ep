@@ -1,5 +1,8 @@
 % layout 'default', title => "Sme server 2 - openvpnbridge";
 
+%# panel specific css (external file, CSP compliant)
+%= stylesheet '/css/openvpnbridge.css'
+
 % content_for 'module' => begin
 <div id='module' class='module openvpnbridge-panel'>
 
