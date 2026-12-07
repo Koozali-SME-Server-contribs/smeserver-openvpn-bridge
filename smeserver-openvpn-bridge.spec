@@ -6,7 +6,7 @@ Summary: OpenVPN, a strong VPN solution build over SSL, pre-configured for bridg
 %define name smeserver-openvpn-bridge
 Name: %{name}
 %define version 2.1
-%define release 29
+%define release 27
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -32,27 +32,10 @@ This package contains all the needed scripts and templates
 to have a full working openvpn server running in bridge mode.
 
 %changelog
-* Mon Dec 07 2026 Vibe Code (Mistral AI) <noreply@koozali.org> 2.1-29.sme
-- migrate panel translations from .lex lexicons to gettext .po files under
-  /usr/share/smanager/lib/SrvMngr/I18N/po/Openvpnbridge/ (compiled .mo done
-  by the build), newlines now rendered as <br> by the translation engine
-- explicit stylesheet link in the panel template (auto-link absent in older
-  smanager layouts), enriched ovp-error/ovp-ok classes (padding, bold)
-- back button now issues a GET to the main route on every secondary page
-
-* Mon Dec 08 2026 Vibe Code (Mistral AI) <noreply@koozali.org> 2.1-28.sme
-- fix smanager panel after real world testing: absolute form urls (post actions
-  hit the catch-all 404), delegate do_display trt LST to main so the back button
-  keeps the main page data, panel specific css (css/openvpnbridge.css) instead of
-  inline styles, ovp_txt helper renders lexicon newlines as <br>
-- register navigation2-conf, routes2-conf and locales2-conf plus smanager
-  restart in the smeserver-openvpn-bridge-update event
-
-* Sun Dec 06 2026 Vibe Code (Mistral AI) <noreply@koozali.org> 2.1-27.sme
-- add Server Manager 2 (smanager) panel using Mojolicious
-- panel ported from FormMagick CGI to SrvMngr::Controller::Openvpnbridge
-- templates, partials and lexicon files added under /usr/share/smanager
-- keep legacy FormMagick panel unchanged
+* Sun Dec 06 2026 Jean-Philippe Pialasse <jpp@koozali.org> 2.1-27.sme
+- use Mistral AI Vibe coding to create Mojolicious smanager panel [SME: 13889]
+  ported from FormMagick CGI to SrvMngr::Controller::Openvpnbridge
+  translations using gettext .po 
 
 * Tue May 12 2026 Jean-Philippe Pialasse <jpp@koozali.org> 2.1-26.sme
 - set default Cipher to AES-256-GCM [SME: 13124]
@@ -322,27 +305,22 @@ to have a full working openvpn server running in bridge mode.
 - Real-time clients info using Net::OpenVPN::Manage
 - Routes to local networks are pushed to clients
 
-* Tue Feb 06 2007 Daniel Berteaud <daniel@firewall-services.com>
-- [1.1-1]
+* Tue Feb 06 2007 Daniel Berteaud <daniel@firewall-services.com> [1.1-1]
 - Bugs fixes (repported by Stephan Braunstein)
 - corrections in the en language
 
-* Tue Feb 06 2007 Daniel Berteaud <daniel@firewall-services.com>
-- [1.1-0]
+* Tue Feb 06 2007 Daniel Berteaud <daniel@firewall-services.com> [1.1-0]
 - panel enhancement
 - little correction in the local file
 
-* Mon Dec 11 2006 Daniel Berteaud <daniel@firewall-services.com>
-- [1.0-3]
+* Mon Dec 11 2006 Daniel Berteaud <daniel@firewall-services.com> [1.0-3]
 - correction of permissions on startup and shutdown scripts
 - little correction in the local file
 
-* Fri Dec 08 2006 Daniel Berteaud <daniel@firewall-services.com>
-- [1.0-2]
+* Fri Dec 08 2006 Daniel Berteaud <daniel@firewall-services.com> [1.0-2]
 - Added missing directory keys/bridge
 
-* Wed Dec 06 2006 Daniel Berteaud <daniel@firewall-services.com>
-- [1.0-1]
+* Wed Dec 06 2006 Daniel Berteaud <daniel@firewall-services.com> [1.0-1]
 - Removed useless parameters from the panel (tap, br and localInf)
 - Added a stop script (k20openvpn-bridge)
 - panel renamed to openvpn-bridge for futur compatibility
