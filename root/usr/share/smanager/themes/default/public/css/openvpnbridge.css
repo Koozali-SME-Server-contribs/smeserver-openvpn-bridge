@@ -6,8 +6,12 @@
 
 .ovp-error {
 	color: red;
+	padding: 2px;
+	font-weight: bold;
 }
 
 .ovp-ok {
 	color: green;
+	padding: 2px;
+	font-weight: bold;
 }

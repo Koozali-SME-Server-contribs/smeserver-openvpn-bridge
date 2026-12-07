@@ -70,4 +70,8 @@
     %= submit_button l('SAVE'), class => 'action'
   % end
 
+  %= form_for 'openvpnbridge' => (method => 'GET') => begin
+    %= submit_button l('BACK'), class => 'action'
+  % end
+
 </div>

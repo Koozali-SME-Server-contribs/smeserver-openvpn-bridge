@@ -1,0 +1,316 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: smeserver-openvpn-bridge\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "ovp_FORM_TITLE"
+msgstr "Bridged OpenVPN daemon configuration"
+
+msgid "ovp_DESC_FIRST_PAGE"
+msgstr "This page lets you manage a bridged OpenVPN daemon.<br>Bridged mode allows VPN clients to have an IP address in the local network, thus, they have access to every ressources of your local network."
+
+msgid "ovp_LABEL_STATUS"
+msgstr "Service Status"
+
+msgid "ovp_LABEL_AUTH_TYPE"
+msgstr "Authentication mode"
+
+msgid "ovp_LABEL_IP_POOL"
+msgstr "IP Address range"
+
+msgid "ovp_DESC_RULE_BUTTON"
+msgstr "Configuration rules management"
+
+msgid "ovp_DESC_SHOW_CLIENTS_BUTTON"
+msgstr "Display connected clients"
+
+msgid "ovp_DESC_CONFIG_BUTTON"
+msgstr "Service configuration"
+
+msgid "ovp_DESC_CRT_CONFIG_BUTTON"
+msgstr "Certificates configuration"
+
+msgid "ovp_LABEL_CRT_STATUS"
+msgstr "Certificates status"
+
+msgid "ovp_CRT_CONFIG_ERROR"
+msgstr "There's a problem with the configuration of your certificates, you should check it."
+
+msgid "ovp_CRT_CONFIG_OK"
+msgstr "Certificates are ready"
+
+msgid "ovp_CRT_ONLY"
+msgstr "Certificate only"
+
+msgid "ovp_CRT_WITH_PASS"
+msgstr "Certificate and login/password"
+
+msgid "ovp_DESC_RULES_PAGE"
+msgstr "This page lets you create configuration \"rules\". Depending on the certificate of a client, you can:<br>- Give him a fixed IP address<br>- Configure the gateway redirection<br>- Temporarily denied the access"
+
+msgid "ovp_DESC_RULES"
+msgstr "Actual rules"
+
+msgid "ovp_NO_RULE"
+msgstr "There's no rule"
+
+msgid "ovp_DESC_ADD_RULE_BUTTON"
+msgstr "Add a rule"
+
+msgid "ovp_COMMON_NAME"
+msgstr "Common Name"
+
+msgid "ovp_IP_ADDRESS"
+msgstr "IP Address"
+
+msgid "ovp_COMMENT"
+msgstr "Comment"
+
+msgid "ovp_GATEWAY_REDIRECTION"
+msgstr "Gateway Redirection"
+
+msgid "ovp_ACCESS"
+msgstr "Access"
+
+msgid "ovp_MODIFY"
+msgstr "Modifică"
+
+msgid "ovp_REMOVE"
+msgstr "Remove"
+
+msgid "ovp_DYNAMIC"
+msgstr "Dynamic"
+
+msgid "ovp_ENABLED"
+msgstr "Activat"
+
+msgid "ovp_DISABLED"
+msgstr "Disabled"
+
+msgid "ovp_ALLOWED"
+msgstr "Allowed"
+
+msgid "ovp_DENIED"
+msgstr "Denied"
+
+msgid "ovp_DESC_ADD_OR_MODIFY_PAGE"
+msgstr "Create or modify"
+
+msgid "ovp_DESC_COMMON_NAME"
+msgstr "Enter a common name. If a client connects with a certificates which has this common name, the coresponding configuration will be applied."
+
+msgid "ovp_DESC_COMMENT"
+msgstr "Enter a comment (Optional)"
+
+msgid "ovp_DESC_RESERVED_IP"
+msgstr "If you enter an IP address, it will allways be affected to the client connecting with this certificate. This IP address must be in your local network (but can be out of the VPN range). Be sure this IP isn't used by another host on your network."
+
+msgid "ovp_LABEL_RESERVED_IP"
+msgstr "Reserved IP Address"
+
+msgid "ovp_DESC_GW_REDIRECTION"
+msgstr "Gateway redirection will forward all your client's traffic throught the VPN. This can protect their data when they connects from unsecure networks like WiFi hotspots. Warning: enabling this option can slow down your internet access (for both your client and your local networks)"
+
+msgid "ovp_LABEL_GW_REDIRECTION"
+msgstr "Gateway redirection"
+
+msgid "ovp_DESC_ACCESS"
+msgstr "You can temporarily block a client. This does not offer a strong security. If you want to permanently deny a client, you should revoke it's certificate."
+
+msgid "ovp_DESC_REMOVE_PAGE"
+msgstr "You are about to remove the following rule:"
+
+msgid "ovp_DESC_CONNECTED_CLIENTS_PAGE"
+msgstr "This page will show you actually connected clients"
+
+msgid "ovp_REFRESH"
+msgstr "Reactualizează"
+
+msgid "ovp_ERROR_CONNECT_TO_MANAGER"
+msgstr "An error occured while connecting to the manager. Check the service is running."
+
+msgid "ovp_NO_CLIENTS_CONNECTED"
+msgstr "There's no client connected at this time."
+
+msgid "ovp_DESC_CONFIG_PAGE"
+msgstr "This page lets you configure the service"
+
+msgid "ovp_DESC_STATUS"
+msgstr "Vreți sa retransmiteți aceste mailuri?"
+
+msgid "ovp_DESC_AUTH_TYPE"
+msgstr "Choose the authentication mode. \"Certificate only\" can be usefull if you need to connect hosts without humain intervention, but it does't provide the same level of security that \"Certificate and login/password\" provides"
+
+msgid "ovp_DESC_START_POOL"
+msgstr "You have to choose a IP address range for VPN clients. This range must be in the local network. Please, check that none IP address in this range is used by another host. Enter the first IP Address"
+
+msgid "ovp_LABEL_START_POOL"
+msgstr "First IP Address"
+
+msgid "ovp_DESC_END_POOL"
+msgstr "Enter the last IP Address"
+
+msgid "ovp_LABEL_END_POOL"
+msgstr "Last IP Address"
+
+msgid "ovp_DESC_CRT_CONFIG_PAGE"
+msgstr "This page lets you configure the certification files used by OpenVPN daemon. OpenVPN needs the following files:<br>- An authoritative certificate (CA). This certificate is used to check the clients certificates<br>- A server certificate. It will be presented to the client so they are sure they are connecting to your server<br>- The secret key associated with the server certificate<br>- A Diffie-Helman parameter file. It will allow dynamic key exchange<br>- A shared secret key. This key will allow an additional TLS authentication"
+
+msgid "ovp_DESC_CA_PEM"
+msgstr "Enter the master certificate in pem format"
+
+msgid "ovp_DESC_CRT_PEM"
+msgstr "Enter the server certificate in pem format"
+
+msgid "ovp_DESC_KEY_PEM"
+msgstr "Enter the secret key associated with the server certificate, in pem format"
+
+msgid "ovp_DESC_DH_PEM"
+msgstr "Enter Diffie-Helman parameters"
+
+msgid "ovp_DESC_TA_PEM"
+msgstr "Enter the static shared key. This key will be used for an additional authentication. This key is optional, but it can harden the security"
+
+msgid "ovp_SUCCESS"
+msgstr "The new settings have been saved"
+
+msgid "ovp_NOT_A_VALID_IP"
+msgstr "You have to enter a valid IP number"
+
+msgid "ovp_NOT_IN_LOCAL_NET"
+msgstr "You have to enter an IP address in your local network"
+
+msgid "ovp_SHOW_SAMPLE_CONFIG"
+msgstr "Display a functional client configuration file"
+
+msgid "ovp_DESC_DISPLAY_CLIENT_CONF"
+msgstr "This is a sample configuration file to be used on clients.<br>You also have to download the certification file in # PKCS12 format (which contains the CA certificate, the user certificate and the user secret key)."
+
+msgid "ovp_REAL_IP"
+msgstr "Real IP address"
+
+msgid "ovp_VIRTUAL_IP"
+msgstr "VPN IP address"
+
+msgid "ovp_SENT"
+msgstr "Bytes sent"
+
+msgid "ovp_RECEIVED"
+msgstr "Bytes received"
+
+msgid "ovp_CONNECTED_SINCE"
+msgstr "Connected since"
+
+msgid "ovp_DISCONNECT"
+msgstr "Disconnect"
+
+msgid "ovp_BAD_VALUE"
+msgstr "Incorrect value"
+
+msgid "ovp_CANCELED"
+msgstr "Cancelled"
+
+msgid "ovp_DESC_CLIENT_DISCONECT_PAGE"
+msgstr "You are going to diconnect this user. Are you sure you want to continue?"
+
+msgid "ovp_CLIENT_DISCONNECTED"
+msgstr "The client has been disconnected"
+
+msgid "ovp_INVALID_CHARS"
+msgstr "\"[_1]\" contains forbiden characters"
+
+msgid "ovp_BRIDGE_NOT_ENABLED"
+msgstr "The bridge service must be enabled.<br>The following commands will enable it:<br>db configuration setprop bridge status enabled<br>/etc/init.d/bridge start"
+
+msgid "ovp_NOT_A_VALID_URL"
+msgstr "\"[_1]\" isn't a valid URL"
+
+msgid "ovp_DESC_CRL_URL"
+msgstr "Enter the URL to update the CRL. (if phpki runs on the same server, you can let the default value)"
+
+msgid "ovp_LABEL_CRL_URL"
+msgstr "URL to update the CRL"
+
+msgid "ovp_LABEL_CA_PEM"
+msgstr "CA certificate"
+
+msgid "ovp_LABEL_CRT_PEM"
+msgstr "Server certificate"
+
+msgid "ovp_LABEL_KEY_PEM"
+msgstr "Server private key"
+
+msgid "ovp_LABEL_DH_PEM"
+msgstr "DH parameters"
+
+msgid "ovp_LABEL_TA_PEM"
+msgstr "Static key"
+
+msgid "ovp_DESC_HMAC"
+msgstr "HMAC is part of the encryption of the data channel for openvpn (where your data travel) after encryption with the cipher. Default is the insecure SHA1, we suggest you to at least use SHA256. This setting should match on both the server and the client"
+
+msgid "ovp_LABEL_HMAC"
+msgstr "HMAC algorithm"
+
+msgid "ovp_DESC_CIPHER"
+msgstr "The cipher used for your data channel for openvpn. The default is to use the insecure BlowFish algorithm. We suggest you the AES-256-GCM or higher. This setting should match on both the server and the client."
+
+msgid "ovp_LABEL_CIPHER"
+msgstr "Cipher encryption algorithm"
+
+msgid "ovp_LINK"
+msgstr "Link status"
+
+msgid "ovp_UP"
+msgstr "Up"
+
+msgid "ovp_SYSTEMD_RETURNED"
+msgstr "Systemd returned service as"
+
+msgid "ovp_CHANGEME_INSECURE"
+msgstr "Please change this insecure parameter"
+
+msgid "ovp_SUGGESTED"
+msgstr "Valoare curentă"
+
+msgid "ovp_DEFAULT"
+msgstr "Implicit"
+
+msgid "ovp_ERROR"
+msgstr "Eroare"
+
+msgid "ovp_DESC_COMP"
+msgstr "(en) Compression using LZO was a standard to ease vpn usage,but it is known to be a security risk. new standard is to disable it.<br>You should only enable it if the other point requires it and you have no way to have it disabled"
+
+msgid "ovp_LABEL_COMP"
+msgstr "(en) LZO compression"
+
+msgid "ovp_ERROR_OCCURED"
+msgstr "(en) An error occurred"
+
+msgid "ovp_CN_CONFLICT"
+msgstr "(en) This common name already exists"
+
+msgid "ovp_ERROR_OPEN_CA"
+msgstr "(en) Unable to open the CA certificate file for writing"
+
+msgid "ovp_ERROR_OPEN_CRT"
+msgstr "(en) Unable to open the server certificate file for writing"
+
+msgid "ovp_ERROR_OPEN_KEY"
+msgstr "(en) Unable to open the server private key file for writing"
+
+msgid "ovp_ERROR_OPEN_DH"
+msgstr "(en) Unable to open the Diffie-Hellman parameters file for writing"
+
+msgid "ovp_ERROR_OPEN_TA"
+msgstr "(en) Unable to open the static shared key file for writing"
+
+msgid "ovp_START_AFTER_END"
+msgstr "(en) The last IP address must be greater than the first IP address"
+
+msgid "ovp_ADDR_IN_DHCP_RANGE"
+msgstr "(en) This IP address is inside the DHCP range"

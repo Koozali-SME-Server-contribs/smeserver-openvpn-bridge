@@ -1,0 +1,316 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: smeserver-openvpn-bridge\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "ovp_FORM_TITLE"
+msgstr "Konfiguration för Bridged OpenVPN daemon"
+
+msgid "ovp_DESC_FIRST_PAGE"
+msgstr "This page lets you manage a bridged OpenVPN daemon.<br>Bridged mode allows VPN clients to have an IP address in the local network, thus, they have access to every ressources of your local network."
+
+msgid "ovp_LABEL_STATUS"
+msgstr "Servicestatus"
+
+msgid "ovp_LABEL_AUTH_TYPE"
+msgstr "Autentisieringsmod"
+
+msgid "ovp_LABEL_IP_POOL"
+msgstr "Område för IP-adresserna"
+
+msgid "ovp_DESC_RULE_BUTTON"
+msgstr "Hantering av konfigureringsregler"
+
+msgid "ovp_DESC_SHOW_CLIENTS_BUTTON"
+msgstr "Visa anslutna klienter"
+
+msgid "ovp_DESC_CONFIG_BUTTON"
+msgstr "Tjänstekonfiguration"
+
+msgid "ovp_DESC_CRT_CONFIG_BUTTON"
+msgstr "Konfigurering av certifikat"
+
+msgid "ovp_LABEL_CRT_STATUS"
+msgstr "Status för certifikat"
+
+msgid "ovp_CRT_CONFIG_ERROR"
+msgstr "There's a problem with the configuration of your certificates, you should check it."
+
+msgid "ovp_CRT_CONFIG_OK"
+msgstr "Certificates are ready"
+
+msgid "ovp_CRT_ONLY"
+msgstr "Endast certifikat"
+
+msgid "ovp_CRT_WITH_PASS"
+msgstr "Certifikat och inloggning/lösenord"
+
+msgid "ovp_DESC_RULES_PAGE"
+msgstr "This page lets you create configuration \"rules\". Depending on the certificate of a client, you can:<br>- Give him a fixed IP address<br>- Configure the gateway redirection<br>- Temporarily denied the access"
+
+msgid "ovp_DESC_RULES"
+msgstr "Actual rules"
+
+msgid "ovp_NO_RULE"
+msgstr "There's no rule"
+
+msgid "ovp_DESC_ADD_RULE_BUTTON"
+msgstr "Lägg till en regel"
+
+msgid "ovp_COMMON_NAME"
+msgstr "Gemensamt namn"
+
+msgid "ovp_IP_ADDRESS"
+msgstr "IP-adress"
+
+msgid "ovp_COMMENT"
+msgstr "Kommentar"
+
+msgid "ovp_GATEWAY_REDIRECTION"
+msgstr "Gateway vidarebefordran"
+
+msgid "ovp_ACCESS"
+msgstr "Åtkomst"
+
+msgid "ovp_MODIFY"
+msgstr "Ändra"
+
+msgid "ovp_REMOVE"
+msgstr "Radera"
+
+msgid "ovp_DYNAMIC"
+msgstr "Dynamisk"
+
+msgid "ovp_ENABLED"
+msgstr "Tillåten"
+
+msgid "ovp_DISABLED"
+msgstr "Ej tillåten"
+
+msgid "ovp_ALLOWED"
+msgstr "Tillåten"
+
+msgid "ovp_DENIED"
+msgstr "Ej tillåten"
+
+msgid "ovp_DESC_ADD_OR_MODIFY_PAGE"
+msgstr "Create or modify"
+
+msgid "ovp_DESC_COMMON_NAME"
+msgstr "Ange ett gemensamt namn. Om en klient ansluter med ett certifikat som har detta namn kommer den korresponderade konfigurationen att användas."
+
+msgid "ovp_DESC_COMMENT"
+msgstr "Ange en kommentar (option)"
+
+msgid "ovp_DESC_RESERVED_IP"
+msgstr "Om du anger en IP-adress, kommer Ip-adressen alltid bli knuten till klienten som ansluter med detta certifikat. Denna IP-adress måste finnas på ditt lokala nätverk (men kan finnas utom VPN-omfånget). Var säker på att detta IP inte används av någon annan på ditt nätverk."
+
+msgid "ovp_LABEL_RESERVED_IP"
+msgstr "Reserverad IP-adress"
+
+msgid "ovp_DESC_GW_REDIRECTION"
+msgstr "Gateway redirection will forward all your client's traffic throught the VPN. This can protect their data when they connects from unsecure networks like WiFi hotspots. Warning: enabling this option can slow down your internet access (for both your client and your local networks)"
+
+msgid "ovp_LABEL_GW_REDIRECTION"
+msgstr "Gateway-vidarebefordran"
+
+msgid "ovp_DESC_ACCESS"
+msgstr "Du kan tillfälligt blockera en klient. Detta ger inte ett starkt skydd. Om du önskar blockera en klient permanent skall du ta bort klientens certifikat."
+
+msgid "ovp_DESC_REMOVE_PAGE"
+msgstr "You are about to remove the following rule:"
+
+msgid "ovp_DESC_CONNECTED_CLIENTS_PAGE"
+msgstr "This page will show you actually connected clients"
+
+msgid "ovp_REFRESH"
+msgstr "Uppdatera"
+
+msgid "ovp_ERROR_CONNECT_TO_MANAGER"
+msgstr "An error occured while connecting to the manager. Check the service is running."
+
+msgid "ovp_NO_CLIENTS_CONNECTED"
+msgstr "There's no client connected at this time."
+
+msgid "ovp_DESC_CONFIG_PAGE"
+msgstr "Denna sida låter dig konfigurera tjänsten"
+
+msgid "ovp_DESC_STATUS"
+msgstr "Vill du aktivera denna tjänst ?"
+
+msgid "ovp_DESC_AUTH_TYPE"
+msgstr "Välj autentisieringsmetod. \"Endast certifikat\" kan vara användbart om du behöver ansluta värdar utan manuell inblandning, men detta ger inte samma säkerhetsnivå som \"Certifikat och lösenord\" ger"
+
+msgid "ovp_DESC_START_POOL"
+msgstr "Du har valt ett IP-adressområde för VPN-klienter. Detta område måste vara inom det lokala nätverkets område. Kontrollera så att ingen annan använder en IP-adress inom detta område. Ange den första IP-adressen"
+
+msgid "ovp_LABEL_START_POOL"
+msgstr "Första IP-adressen"
+
+msgid "ovp_DESC_END_POOL"
+msgstr "Ange den sista IP-adressen"
+
+msgid "ovp_LABEL_END_POOL"
+msgstr "Sista IP-adressen"
+
+msgid "ovp_DESC_CRT_CONFIG_PAGE"
+msgstr "This page lets you configure the certification files used by OpenVPN daemon. OpenVPN needs the following files:<br>- An authoritative certificate (CA). This certificate is used to check the clients certificates<br>- A server certificate. It will be presented to the client so they are sure they are connecting to your server<br>- The secret key associated with the server certificate<br>- A Diffie-Helman parameter file. It will allow dynamic key exchange<br>- A shared secret key. This key will allow an additional TLS authentication"
+
+msgid "ovp_DESC_CA_PEM"
+msgstr "Ange mastercertifikatet i pem-format"
+
+msgid "ovp_DESC_CRT_PEM"
+msgstr "Ange servercertifikatet i pem-format"
+
+msgid "ovp_DESC_KEY_PEM"
+msgstr "Ange den hemliga nyckel som är associerad med servercertifikatet i pem-format"
+
+msgid "ovp_DESC_DH_PEM"
+msgstr "Ange Diffie-Helman parametrarna"
+
+msgid "ovp_DESC_TA_PEM"
+msgstr "Ange den statiska delade nyckeln. Denna nyckel kommer att användas som extra autentisiering. Denna nyckel är valbar men den kan förstärka säkerheten"
+
+msgid "ovp_SUCCESS"
+msgstr "De nya inställningarna har sparats"
+
+msgid "ovp_NOT_A_VALID_IP"
+msgstr "Du måste ange ett giltigt IP-nummer"
+
+msgid "ovp_NOT_IN_LOCAL_NET"
+msgstr "Du måste ange en IP-adress i ditt lokala nätverk"
+
+msgid "ovp_SHOW_SAMPLE_CONFIG"
+msgstr "Visa en fungerande konfigurationsfil för en klient"
+
+msgid "ovp_DESC_DISPLAY_CLIENT_CONF"
+msgstr "This is a sample configuration file to be used on clients.<br>You also have to download the certification file in # PKCS12 format (which contains the CA certificate, the user certificate and the user secret key)."
+
+msgid "ovp_REAL_IP"
+msgstr "Verklig IP-adress"
+
+msgid "ovp_VIRTUAL_IP"
+msgstr "VPN IP-adress"
+
+msgid "ovp_SENT"
+msgstr "Skickade bytes"
+
+msgid "ovp_RECEIVED"
+msgstr "Mottagna bytes"
+
+msgid "ovp_CONNECTED_SINCE"
+msgstr "Ansluten sedan"
+
+msgid "ovp_DISCONNECT"
+msgstr "Koppla ifrån"
+
+msgid "ovp_BAD_VALUE"
+msgstr "Ogiltigt värde"
+
+msgid "ovp_CANCELED"
+msgstr "Avbruten"
+
+msgid "ovp_DESC_CLIENT_DISCONECT_PAGE"
+msgstr "Du håller på att koppla ifrån denna användare. Är du säker på att du vill fortsätta ?"
+
+msgid "ovp_CLIENT_DISCONNECTED"
+msgstr "Klienten har blivit frånkopplad"
+
+msgid "ovp_INVALID_CHARS"
+msgstr "\"[_1]\" innehåller otillåtna tecken"
+
+msgid "ovp_BRIDGE_NOT_ENABLED"
+msgstr "The bridge service must be enabled.<br>The following commands will enable it:<br>db configuration setprop bridge status enabled<br>/etc/init.d/bridge start"
+
+msgid "ovp_NOT_A_VALID_URL"
+msgstr "\"[_1]\" är inte en tillåten URL"
+
+msgid "ovp_DESC_CRL_URL"
+msgstr "Ange URL för att uppdatera CRL (om phpki körs på samma server så kan du använda det förvalda värdet)"
+
+msgid "ovp_LABEL_CRL_URL"
+msgstr "URL för att uppdatera CRL"
+
+msgid "ovp_LABEL_CA_PEM"
+msgstr "CA certifikat"
+
+msgid "ovp_LABEL_CRT_PEM"
+msgstr "Servercertifikat"
+
+msgid "ovp_LABEL_KEY_PEM"
+msgstr "Serverns privata nyckel"
+
+msgid "ovp_LABEL_DH_PEM"
+msgstr "DH-parametrar"
+
+msgid "ovp_LABEL_TA_PEM"
+msgstr "Statisk nyckel"
+
+msgid "ovp_DESC_HMAC"
+msgstr "HMAC is part of the encryption of the data channel for openvpn (where your data travel) after encryption with the cipher. Default is the insecure SHA1, we suggest you to at least use SHA256. This setting should match on both the server and the client"
+
+msgid "ovp_LABEL_HMAC"
+msgstr "HMAC algorithm"
+
+msgid "ovp_DESC_CIPHER"
+msgstr "The cipher used for your data channel for openvpn. The default is to use the insecure BlowFish algorithm. We suggest you the AES-256-GCM or higher. This setting should match on both the server and the client."
+
+msgid "ovp_LABEL_CIPHER"
+msgstr "Cipher encryption algorithm"
+
+msgid "ovp_LINK"
+msgstr "inloggningsstatus"
+
+msgid "ovp_UP"
+msgstr "Up"
+
+msgid "ovp_SYSTEMD_RETURNED"
+msgstr "Systemtjänster"
+
+msgid "ovp_CHANGEME_INSECURE"
+msgstr "Please change this insecure parameter"
+
+msgid "ovp_SUGGESTED"
+msgstr "Aktuellt värde"
+
+msgid "ovp_DEFAULT"
+msgstr "Förvalt"
+
+msgid "ovp_ERROR"
+msgstr "Fel"
+
+msgid "ovp_DESC_COMP"
+msgstr "(en) Compression using LZO was a standard to ease vpn usage,but it is known to be a security risk. new standard is to disable it.<br>You should only enable it if the other point requires it and you have no way to have it disabled"
+
+msgid "ovp_LABEL_COMP"
+msgstr "(en) LZO compression"
+
+msgid "ovp_ERROR_OCCURED"
+msgstr "(en) An error occurred"
+
+msgid "ovp_CN_CONFLICT"
+msgstr "(en) This common name already exists"
+
+msgid "ovp_ERROR_OPEN_CA"
+msgstr "(en) Unable to open the CA certificate file for writing"
+
+msgid "ovp_ERROR_OPEN_CRT"
+msgstr "(en) Unable to open the server certificate file for writing"
+
+msgid "ovp_ERROR_OPEN_KEY"
+msgstr "(en) Unable to open the server private key file for writing"
+
+msgid "ovp_ERROR_OPEN_DH"
+msgstr "(en) Unable to open the Diffie-Hellman parameters file for writing"
+
+msgid "ovp_ERROR_OPEN_TA"
+msgstr "(en) Unable to open the static shared key file for writing"
+
+msgid "ovp_START_AFTER_END"
+msgstr "(en) The last IP address must be greater than the first IP address"
+
+msgid "ovp_ADDR_IN_DHCP_RANGE"
+msgstr "(en) This IP address is inside the DHCP range"

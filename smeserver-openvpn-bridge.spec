@@ -6,7 +6,7 @@ Summary: OpenVPN, a strong VPN solution build over SSL, pre-configured for bridg
 %define name smeserver-openvpn-bridge
 Name: %{name}
 %define version 2.1
-%define release 28
+%define release 29
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -32,6 +32,14 @@ This package contains all the needed scripts and templates
 to have a full working openvpn server running in bridge mode.
 
 %changelog
+* Mon Dec 07 2026 Vibe Code (Mistral AI) <noreply@koozali.org> 2.1-29.sme
+- migrate panel translations from .lex lexicons to gettext .po files under
+  /usr/share/smanager/lib/SrvMngr/I18N/po/Openvpnbridge/ (compiled .mo done
+  by the build), newlines now rendered as <br> by the translation engine
+- explicit stylesheet link in the panel template (auto-link absent in older
+  smanager layouts), enriched ovp-error/ovp-ok classes (padding, bold)
+- back button now issues a GET to the main route on every secondary page
+
 * Mon Dec 08 2026 Vibe Code (Mistral AI) <noreply@koozali.org> 2.1-28.sme
 - fix smanager panel after real world testing: absolute form urls (post actions
   hit the catch-all 404), delegate do_display trt LST to main so the back button

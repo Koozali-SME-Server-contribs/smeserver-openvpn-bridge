@@ -1,0 +1,316 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: smeserver-openvpn-bridge\n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "ovp_FORM_TITLE"
+msgstr "Konfiguration af OpenVPN daemon"
+
+msgid "ovp_DESC_FIRST_PAGE"
+msgstr "På denne side kan du administrere bridged OpenVPN daemon.<br>Bridged mode tillader VPN klienter at have en IP adresse på det lokale netværk, og dermed adgang til alle ressourcer på det lokale netværk."
+
+msgid "ovp_LABEL_STATUS"
+msgstr "Service status"
+
+msgid "ovp_LABEL_AUTH_TYPE"
+msgstr "Autentificeringsmetode"
+
+msgid "ovp_LABEL_IP_POOL"
+msgstr "IP-adresseområde"
+
+msgid "ovp_DESC_RULE_BUTTON"
+msgstr "Administrer konfigurationsregler"
+
+msgid "ovp_DESC_SHOW_CLIENTS_BUTTON"
+msgstr "Vis tilsluttede klienter"
+
+msgid "ovp_DESC_CONFIG_BUTTON"
+msgstr "Opsætning af service"
+
+msgid "ovp_DESC_CRT_CONFIG_BUTTON"
+msgstr "Opsætning af certifikater"
+
+msgid "ovp_LABEL_CRT_STATUS"
+msgstr "Status på certifikater"
+
+msgid "ovp_CRT_CONFIG_ERROR"
+msgstr "Der er et problem med opsætningen af dine certifikater, du bør kontrollere opsætning."
+
+msgid "ovp_CRT_CONFIG_OK"
+msgstr "Certifikater er klar til brug"
+
+msgid "ovp_CRT_ONLY"
+msgstr "Kun certifikat"
+
+msgid "ovp_CRT_WITH_PASS"
+msgstr "Certifikat og login/adgangskode"
+
+msgid "ovp_DESC_RULES_PAGE"
+msgstr "På denne side kan du danne konfigurations-\"regler\". Afhængig af klientens certifikat kan du:<br>- Give ham en fast IP addresse<br>- Konfigure gatewayens viderestilling<br>- Midlertidigt nægte adgang"
+
+msgid "ovp_DESC_RULES"
+msgstr "Aktuel regel"
+
+msgid "ovp_NO_RULE"
+msgstr "Der er ingen regel"
+
+msgid "ovp_DESC_ADD_RULE_BUTTON"
+msgstr "Tilføj en regel"
+
+msgid "ovp_COMMON_NAME"
+msgstr "Common name"
+
+msgid "ovp_IP_ADDRESS"
+msgstr "IP-adresse"
+
+msgid "ovp_COMMENT"
+msgstr "Kommentar"
+
+msgid "ovp_GATEWAY_REDIRECTION"
+msgstr "Gateway omadressering"
+
+msgid "ovp_ACCESS"
+msgstr "Adgang"
+
+msgid "ovp_MODIFY"
+msgstr "Ændre"
+
+msgid "ovp_REMOVE"
+msgstr "Fjern"
+
+msgid "ovp_DYNAMIC"
+msgstr "Dynamisk"
+
+msgid "ovp_ENABLED"
+msgstr "Aktiveret"
+
+msgid "ovp_DISABLED"
+msgstr "Deaktiveret"
+
+msgid "ovp_ALLOWED"
+msgstr "Tilladt"
+
+msgid "ovp_DENIED"
+msgstr "Blokeret"
+
+msgid "ovp_DESC_ADD_OR_MODIFY_PAGE"
+msgstr "Oprette eller ændre"
+
+msgid "ovp_DESC_COMMON_NAME"
+msgstr "Angiv et 'common name'. Hvis en klient tilslutter med et certifikat som har dette 'common name', vil den tilsvarende opsætnig blive anvendt."
+
+msgid "ovp_DESC_COMMENT"
+msgstr "Tilføj en kommentar (valgfri)"
+
+msgid "ovp_DESC_RESERVED_IP"
+msgstr "Angiver du en IP adresse, vil den blive anvendt til den klient som tilslutter sig med dette certifikat. Denne IP adresse skal være i dit lokale net (men må gerne være udenfor VPN-området). Du skal sikre at IP-adressen ikke anvendes af en anden vært på dit net."
+
+msgid "ovp_LABEL_RESERVED_IP"
+msgstr "Reserveret IP-adresse"
+
+msgid "ovp_DESC_GW_REDIRECTION"
+msgstr "Gateway omadressering vil viderestille alle dine klienters trafik over VPN. Det kan beskytte deres data når de tilslutter fra usikre net so WIFI hotspots. Advarsel: aktivering af denne mulighed kan sløve internetadgangen (for for såvel klienter som dine lokale net)"
+
+msgid "ovp_LABEL_GW_REDIRECTION"
+msgstr "Gateway omadressering"
+
+msgid "ovp_DESC_ACCESS"
+msgstr "Du kan blokkere en klient midlertidigt. Dette tilbyder ikke nogen stærk sikkerhed. Ønsker du at nægte en klient permanet, bør du tilbagekalde det tilsvarende certifikatet."
+
+msgid "ovp_DESC_REMOVE_PAGE"
+msgstr "Du er ved at fjerne følgende regel:"
+
+msgid "ovp_DESC_CONNECTED_CLIENTS_PAGE"
+msgstr "Denne side viser de aktuelt tilsluttede klienter"
+
+msgid "ovp_REFRESH"
+msgstr "Genopfrisk"
+
+msgid "ovp_ERROR_CONNECT_TO_MANAGER"
+msgstr "Fejl under forsøg på at forbinde til manager. Kontroller at tjenesten kører."
+
+msgid "ovp_NO_CLIENTS_CONNECTED"
+msgstr "Der er aktuelt ikke tilsluttet nogen klienter."
+
+msgid "ovp_DESC_CONFIG_PAGE"
+msgstr "På denne side kan du opsætte tjenesten"
+
+msgid "ovp_DESC_STATUS"
+msgstr "Ønsker du at aktivere tjenesten?"
+
+msgid "ovp_DESC_AUTH_TYPE"
+msgstr "Vælg formen for autentificering. \"Kun certifikat\" er anvendelig hvis du ønsker at forbinde værter uden menneskelig indblanden, men der ydes ikke samme sikkerhed som ved \"Certifikat og brugernavn/adgangskode\""
+
+msgid "ovp_DESC_START_POOL"
+msgstr "Du skal vælge et IP-adresseområde til VPN-klienter. Området skal ligge indenfor det lokale net. Sørg for at ingen IP-adresser i dette område bliver brugt af andre værter. Angiv den første IP-adresse"
+
+msgid "ovp_LABEL_START_POOL"
+msgstr "Første IP-adresse"
+
+msgid "ovp_DESC_END_POOL"
+msgstr "Angiv sidste IP-adresse"
+
+msgid "ovp_LABEL_END_POOL"
+msgstr "Sidste IP-adresse"
+
+msgid "ovp_DESC_CRT_CONFIG_PAGE"
+msgstr "På denne side kan du konfigure certifikationsfilerne som bruges af OpenVPN daemon. OpenVPN skal bruge følgende filer:<br>- Et certificeringscenter (CA). Dette certifikat bruges til at kontrollere brugercertifikater<br>- Et server certifikat. Det vil blive præsenteret for brugeren så de er sikre på, at de forbinder til din server<br>- Den hemmelige nøgle tilknyttet servercertifikatet<br>- En Diffie-Helman parameter fil. Den vil tillade dynamisk nøgleudveksling<br>- En fælles hemmelig nøgle. Denne nøgle giver mulighed for ekstra TLS autencitet"
+
+msgid "ovp_DESC_CA_PEM"
+msgstr "Indtast master certifikat i PEM format"
+
+msgid "ovp_DESC_CRT_PEM"
+msgstr "Indtast server certifikat i PEM format"
+
+msgid "ovp_DESC_KEY_PEM"
+msgstr "Indtast server certifikatets hemmelige nøgle i PEM format"
+
+msgid "ovp_DESC_DH_PEM"
+msgstr "Indtast Diffie-Helman parametre"
+
+msgid "ovp_DESC_TA_PEM"
+msgstr "Indtast den statiske fælles nøgle. Denne nøgle vil blive brugt som supplerende autentificering. Nøglen er valgfri, men kan bruges til at højne sikkerheden"
+
+msgid "ovp_SUCCESS"
+msgstr "De nye indstillinger er gemt"
+
+msgid "ovp_NOT_A_VALID_IP"
+msgstr "Indtast et gyldigt IP nummer"
+
+msgid "ovp_NOT_IN_LOCAL_NET"
+msgstr "Indtast et IP nummer fra det lokale netværk"
+
+msgid "ovp_SHOW_SAMPLE_CONFIG"
+msgstr "Vis en fungerende klientkonfigurationsfil"
+
+msgid "ovp_DESC_DISPLAY_CLIENT_CONF"
+msgstr "Dette er et eksempel på en konfigurationsfil til klienter.<br>Du må også downloade certifikatet i # PKCS12 format (som indeholder CA certifikatet, brugercertifikatet og brugerens hemmelige nøgle)."
+
+msgid "ovp_REAL_IP"
+msgstr "Reel IP adresse"
+
+msgid "ovp_VIRTUAL_IP"
+msgstr "VPN IP adresse"
+
+msgid "ovp_SENT"
+msgstr "Bytes sendt"
+
+msgid "ovp_RECEIVED"
+msgstr "Bytes modtaget"
+
+msgid "ovp_CONNECTED_SINCE"
+msgstr "Tilsluttet siden"
+
+msgid "ovp_DISCONNECT"
+msgstr "Afbryd"
+
+msgid "ovp_BAD_VALUE"
+msgstr "Fejl i værdi"
+
+msgid "ovp_CANCELED"
+msgstr "Fortryd"
+
+msgid "ovp_DESC_CLIENT_DISCONECT_PAGE"
+msgstr "Du er ved at afbryde forbindelsen for denne bruger. Er du sikker?"
+
+msgid "ovp_CLIENT_DISCONNECTED"
+msgstr "Klientens forbindelse er afbrudt"
+
+msgid "ovp_INVALID_CHARS"
+msgstr "\"[_1]\" indeholder ugyldige karakterer"
+
+msgid "ovp_BRIDGE_NOT_ENABLED"
+msgstr "Bridge service skal være startet.<br>Følgende kommando vil starte bridge service:<br>db configuration setprop bridge status enabled<br>/etc/init.d/bridge start"
+
+msgid "ovp_NOT_A_VALID_URL"
+msgstr "\"[_1]\" er ikke en gyldig URL"
+
+msgid "ovp_DESC_CRL_URL"
+msgstr "Indtast URL til at opdatere CRL. (hvis phpki ligger på den samme server, kan du bruge default værdien)"
+
+msgid "ovp_LABEL_CRL_URL"
+msgstr "URL til at opdatere CRL"
+
+msgid "ovp_LABEL_CA_PEM"
+msgstr "CA certifikat"
+
+msgid "ovp_LABEL_CRT_PEM"
+msgstr "Server certifikat"
+
+msgid "ovp_LABEL_KEY_PEM"
+msgstr "Servers hemmelige nøgle"
+
+msgid "ovp_LABEL_DH_PEM"
+msgstr "DH parametre"
+
+msgid "ovp_LABEL_TA_PEM"
+msgstr "Statisk nøgle"
+
+msgid "ovp_DESC_HMAC"
+msgstr "HMAC is part of the encryption of the data channel for openvpn (where your data travel) after encryption with the cipher. Default is the insecure SHA1, we suggest you to at least use SHA256. This setting should match on both the server and the client"
+
+msgid "ovp_LABEL_HMAC"
+msgstr "algoritme"
+
+msgid "ovp_DESC_CIPHER"
+msgstr "The cipher used for your data channel for openvpn. The default is to use the insecure BlowFish algorithm. We suggest you the AES-256-GCM or higher. This setting should match on both the server and the client."
+
+msgid "ovp_LABEL_CIPHER"
+msgstr "Cipher encryption algorithm"
+
+msgid "ovp_LINK"
+msgstr "Status på Mailman"
+
+msgid "ovp_UP"
+msgstr "Up"
+
+msgid "ovp_SYSTEMD_RETURNED"
+msgstr "Systemtjenester"
+
+msgid "ovp_CHANGEME_INSECURE"
+msgstr "Please change this insecure parameter"
+
+msgid "ovp_SUGGESTED"
+msgstr "Nuværende værdi"
+
+msgid "ovp_DEFAULT"
+msgstr "standard"
+
+msgid "ovp_ERROR"
+msgstr "Fejl"
+
+msgid "ovp_DESC_COMP"
+msgstr "(en) Compression using LZO was a standard to ease vpn usage,but it is known to be a security risk. new standard is to disable it.<br>You should only enable it if the other point requires it and you have no way to have it disabled"
+
+msgid "ovp_LABEL_COMP"
+msgstr "(en) LZO compression"
+
+msgid "ovp_ERROR_OCCURED"
+msgstr "(en) An error occurred"
+
+msgid "ovp_CN_CONFLICT"
+msgstr "(en) This common name already exists"
+
+msgid "ovp_ERROR_OPEN_CA"
+msgstr "(en) Unable to open the CA certificate file for writing"
+
+msgid "ovp_ERROR_OPEN_CRT"
+msgstr "(en) Unable to open the server certificate file for writing"
+
+msgid "ovp_ERROR_OPEN_KEY"
+msgstr "(en) Unable to open the server private key file for writing"
+
+msgid "ovp_ERROR_OPEN_DH"
+msgstr "(en) Unable to open the Diffie-Hellman parameters file for writing"
+
+msgid "ovp_ERROR_OPEN_TA"
+msgstr "(en) Unable to open the static shared key file for writing"
+
+msgid "ovp_START_AFTER_END"
+msgstr "(en) The last IP address must be greater than the first IP address"
+
+msgid "ovp_ADDR_IN_DHCP_RANGE"
+msgstr "(en) This IP address is inside the DHCP range"
