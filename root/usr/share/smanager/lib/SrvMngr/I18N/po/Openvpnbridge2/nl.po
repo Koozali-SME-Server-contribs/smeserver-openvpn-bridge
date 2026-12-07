@@ -1,0 +1,316 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: smeserver-openvpn-bridge\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "ovp_FORM_TITLE"
+msgstr "OpenVPN brug dienst configuratie"
+
+msgid "ovp_DESC_FIRST_PAGE"
+msgstr "Deze pagina laat U de OpenVPN brug dient beheren.Brug modus verbind VPN werkstations met een IP adres in het lokale netwerk zodat zij toegang hebben tot alle diensten in het lokale netwerk."
+
+msgid "ovp_LABEL_STATUS"
+msgstr "Status van de dienst"
+
+msgid "ovp_LABEL_AUTH_TYPE"
+msgstr "Authenticatie methode"
+
+msgid "ovp_LABEL_IP_POOL"
+msgstr "IP adres bereik"
+
+msgid "ovp_DESC_RULE_BUTTON"
+msgstr "Configuratie regels beheren"
+
+msgid "ovp_DESC_SHOW_CLIENTS_BUTTON"
+msgstr "Geef verbonden systemen weer"
+
+msgid "ovp_DESC_CONFIG_BUTTON"
+msgstr "Configuratie van de dienst"
+
+msgid "ovp_DESC_CRT_CONFIG_BUTTON"
+msgstr "Certificaat configuratie"
+
+msgid "ovp_LABEL_CRT_STATUS"
+msgstr "Certificaat status"
+
+msgid "ovp_CRT_CONFIG_ERROR"
+msgstr "Er is een probleem met de configuratie van Uw certificaten, controleer dit."
+
+msgid "ovp_CRT_CONFIG_OK"
+msgstr "Certificaten zijn klaar"
+
+msgid "ovp_CRT_ONLY"
+msgstr "Alleen certificaat"
+
+msgid "ovp_CRT_WITH_PASS"
+msgstr "Certificaat met login en wachtwoord"
+
+msgid "ovp_DESC_RULES_PAGE"
+msgstr "Deze pagina is voor het opzetten van configuratie \"regels\". Afhankelijk van het werkstation certificaat kunt U:- Een vast IP adres aanwijzen<br>- Gateway verwijzing configureren<br>- Tijdelijk toegang weigeren"
+
+msgid "ovp_DESC_RULES"
+msgstr "Actuele regels"
+
+msgid "ovp_NO_RULE"
+msgstr "Er zijn geen regels"
+
+msgid "ovp_DESC_ADD_RULE_BUTTON"
+msgstr "Voeg een regel toe"
+
+msgid "ovp_COMMON_NAME"
+msgstr "Algemene naam"
+
+msgid "ovp_IP_ADDRESS"
+msgstr "IP adres"
+
+msgid "ovp_COMMENT"
+msgstr "Commentaar"
+
+msgid "ovp_GATEWAY_REDIRECTION"
+msgstr "Gateway verwijzing"
+
+msgid "ovp_ACCESS"
+msgstr "Toegang"
+
+msgid "ovp_MODIFY"
+msgstr "Wijzigen"
+
+msgid "ovp_REMOVE"
+msgstr "Verwijderen"
+
+msgid "ovp_DYNAMIC"
+msgstr "Dynamisch"
+
+msgid "ovp_ENABLED"
+msgstr "Actief"
+
+msgid "ovp_DISABLED"
+msgstr "Inactief"
+
+msgid "ovp_ALLOWED"
+msgstr "Toegestaan"
+
+msgid "ovp_DENIED"
+msgstr "Geweigerd"
+
+msgid "ovp_DESC_ADD_OR_MODIFY_PAGE"
+msgstr "Aanmaken of wijzigen"
+
+msgid "ovp_DESC_COMMON_NAME"
+msgstr "Voer een algemene naam in. Als een werkstation verbinding maakt met een certificaat dat deze algemene naam bevat, zal de corresponderende configuratie toegepast worden."
+
+msgid "ovp_DESC_COMMENT"
+msgstr "Voer een opmerking in (optioneel)"
+
+msgid "ovp_DESC_RESERVED_IP"
+msgstr "Als U een IP adres invoert zal dit altijd toegepast worden voor een werkstation met dit certificaat. Het IP adres moet in het lokale netwerk zijn (maar kan buiten het VPN bereik zijn). Let op dat dit IP adres niet door een ander werkstation in uw netwerk gebruikt word."
+
+msgid "ovp_LABEL_RESERVED_IP"
+msgstr "Gereserveerd IP adres"
+
+msgid "ovp_DESC_GW_REDIRECTION"
+msgstr "Gateway verwijzing zal al het werkstation's verkeer doorsturen door de VPN verbinding. Dit beveiligt hun data wanneer zij met verbinding maken met onbeveiligde netwerken zoals WiFi hotspots. Waarschuwing: het aanzetten van deze optie kan Internet toegang vertragen (zowel voor het werkstation en de lokale netwerken)"
+
+msgid "ovp_LABEL_GW_REDIRECTION"
+msgstr "Gateway verwijzing"
+
+msgid "ovp_DESC_ACCESS"
+msgstr "U kan een werkstation tijdelijk blokkeren. Dit is niet een hele sterke beveiliging. Als U een werkstation permanent wilt blokkeren, moet U het certificaat van dat werkstation innemen."
+
+msgid "ovp_DESC_REMOVE_PAGE"
+msgstr "U staat op het punt de volgende regel te verwijderen:"
+
+msgid "ovp_DESC_CONNECTED_CLIENTS_PAGE"
+msgstr "Deze pagina geeft u een overzicht van verbonden systemen"
+
+msgid "ovp_REFRESH"
+msgstr "Verversen"
+
+msgid "ovp_ERROR_CONNECT_TO_MANAGER"
+msgstr "Er is een fout opgetreden bij het verbinden met de beheersservice. Controleer of der service is gestart."
+
+msgid "ovp_NO_CLIENTS_CONNECTED"
+msgstr "Er is momenteel niemand verbonden."
+
+msgid "ovp_DESC_CONFIG_PAGE"
+msgstr "Deze pagina stelt u in de gelegenheid de dienst te configureren"
+
+msgid "ovp_DESC_STATUS"
+msgstr "Wilt u de service inschakelen?"
+
+msgid "ovp_DESC_AUTH_TYPE"
+msgstr "Kies de autorisatie methode. \"Alleen certificaat\" kan handig zijn als U werkstations moet verbinden zonder menselijke interventie, maar het voorziet niet in dezelfde niveau van beveiliging als \"Certificaat met login en wachtwoord\"."
+
+msgid "ovp_DESC_START_POOL"
+msgstr "Kies een IP adres serie voor VPN werkstations. Deze serie moet in het lokale netwerk passen. Controleer dat er geen andere werkstations zijn die IP adressen gebruiken in deze serie. Voer het eerste IP adres in"
+
+msgid "ovp_LABEL_START_POOL"
+msgstr "Eerste IP adres"
+
+msgid "ovp_DESC_END_POOL"
+msgstr "Voer het laatste IP adres in"
+
+msgid "ovp_LABEL_END_POOL"
+msgstr "Laatste IP adres"
+
+msgid "ovp_DESC_CRT_CONFIG_PAGE"
+msgstr "Deze pagina is voor het configureren van OpenVPN certificaten. OpenVPN vereist de volgende bestanden: - Een Authoritative Certificate (CA). Dit certificaat wordt gebruikt om werkstation certificaten te controleren.<br>- Een Server Certificaat. Dit zal aan de werkstations gepresenteerd worden zodat zij zeker zijn dat ze met Uw server verbinding maken.<br>- Een geheime sleutel geassocieerd met het Server Certificaat.<br>- Een Diffie-Helman configuratie bestand. Dit staat dynamische sleutel uitwisseling toe.<br>- Een gedeelde geheime sleutel. Deze sleutel laat additionele TLS autorisatie toe."
+
+msgid "ovp_DESC_CA_PEM"
+msgstr "Voer het meester certificaat in pem formaat in"
+
+msgid "ovp_DESC_CRT_PEM"
+msgstr "Voer het server certificaat in pem formaat in"
+
+msgid "ovp_DESC_KEY_PEM"
+msgstr "Voer de geheime sleutel geassocieerd met het server certificaat in pem formaat in"
+
+msgid "ovp_DESC_DH_PEM"
+msgstr "Voer de Diffie-Helman configuratie informatie in"
+
+msgid "ovp_DESC_TA_PEM"
+msgstr "Voer de statische gedeelde sleutel in. Deze sleutel zal voor additionele authenticatie gebruikt worden. Deze sleutel is optioneel maar kan de beveiliging verstevigen"
+
+msgid "ovp_SUCCESS"
+msgstr "De nieuwe instellingen zijn opgeslagen"
+
+msgid "ovp_NOT_A_VALID_IP"
+msgstr "U moet een geldig IP nummer invoeren"
+
+msgid "ovp_NOT_IN_LOCAL_NET"
+msgstr "U moet een IP adres invoeren dat in het bereik van uw locale netwerk valt"
+
+msgid "ovp_SHOW_SAMPLE_CONFIG"
+msgstr "Laat een functioneel werkstation configuratie bestand zien"
+
+msgid "ovp_DESC_DISPLAY_CLIENT_CONF"
+msgstr "Dit is een voorbeeld configuratie bestand voor gebruik op werkstations.U zult ook het certificaat bestand in # PKCS12 formaat moeten downloaden (dit bevat het CA certificaat, het gebruikers certificaat en de gebruikers geheime sleutel)."
+
+msgid "ovp_REAL_IP"
+msgstr "Echt IP adres"
+
+msgid "ovp_VIRTUAL_IP"
+msgstr "VPN IP adres"
+
+msgid "ovp_SENT"
+msgstr "Bytes verstuurd"
+
+msgid "ovp_RECEIVED"
+msgstr "Bytes ontvangen"
+
+msgid "ovp_CONNECTED_SINCE"
+msgstr "Verbonden sinds"
+
+msgid "ovp_DISCONNECT"
+msgstr "Verbreek"
+
+msgid "ovp_BAD_VALUE"
+msgstr "Ongeldige waarde"
+
+msgid "ovp_CANCELED"
+msgstr "Geannuleerd"
+
+msgid "ovp_DESC_CLIENT_DISCONECT_PAGE"
+msgstr "U staat op het punt de verbinding van deze gebruiker te verbreken. Weet u zeker dat u wilt doorgaan?"
+
+msgid "ovp_CLIENT_DISCONNECTED"
+msgstr "De verbinding met het systeem is verbroken"
+
+msgid "ovp_INVALID_CHARS"
+msgstr "\"[_1]\" bevat ongeldige tekens"
+
+msgid "ovp_BRIDGE_NOT_ENABLED"
+msgstr "De brug dienst moet aanstaan.<br>De volgende commando's zullen het aanzetten:<br>db configuration setprop bridge status enabled<br>/etc/init.d/bridge start"
+
+msgid "ovp_NOT_A_VALID_URL"
+msgstr "\"[_1]\" is geen geldig adres"
+
+msgid "ovp_DESC_CRL_URL"
+msgstr "Voer de URL voor het aanpassen van de CRL in. (als phpki aanwezig is op dezelfde server kunt U de standaard instelling laten)."
+
+msgid "ovp_LABEL_CRL_URL"
+msgstr "URL voor het aanpassen van de CRL"
+
+msgid "ovp_LABEL_CA_PEM"
+msgstr "CA certificaat"
+
+msgid "ovp_LABEL_CRT_PEM"
+msgstr "Server certificaat"
+
+msgid "ovp_LABEL_KEY_PEM"
+msgstr "Server privé sleutel"
+
+msgid "ovp_LABEL_DH_PEM"
+msgstr "DH configuratie gegevens"
+
+msgid "ovp_LABEL_TA_PEM"
+msgstr "Statische sleutel"
+
+msgid "ovp_DESC_HMAC"
+msgstr "HMAC is part of the encryption of the data channel for openvpn (where your data travel) after encryption with the cipher. Default is the insecure SHA1, we suggest you to at least use SHA256. This setting should match on both the server and the client"
+
+msgid "ovp_LABEL_HMAC"
+msgstr "HMAC algorithm"
+
+msgid "ovp_DESC_CIPHER"
+msgstr "The cipher used for your data channel for openvpn. The default is to use the insecure BlowFish algorithm. We suggest you the AES-256-GCM or higher. This setting should match on both the server and the client."
+
+msgid "ovp_LABEL_CIPHER"
+msgstr "Cipher encryption algorithm"
+
+msgid "ovp_LINK"
+msgstr "Login Status"
+
+msgid "ovp_UP"
+msgstr "Up"
+
+msgid "ovp_SYSTEMD_RETURNED"
+msgstr "Systeem diensten"
+
+msgid "ovp_CHANGEME_INSECURE"
+msgstr "Please change this insecure parameter"
+
+msgid "ovp_SUGGESTED"
+msgstr "Huidige waarde"
+
+msgid "ovp_DEFAULT"
+msgstr "Standaard"
+
+msgid "ovp_ERROR"
+msgstr "Fout"
+
+msgid "ovp_DESC_COMP"
+msgstr "(en) Compression using LZO was a standard to ease vpn usage,but it is known to be a security risk. new standard is to disable it.<br>You should only enable it if the other point requires it and you have no way to have it disabled"
+
+msgid "ovp_LABEL_COMP"
+msgstr "(en) LZO compression"
+
+msgid "ovp_ERROR_OCCURED"
+msgstr "(en) An error occurred"
+
+msgid "ovp_CN_CONFLICT"
+msgstr "(en) This common name already exists"
+
+msgid "ovp_ERROR_OPEN_CA"
+msgstr "(en) Unable to open the CA certificate file for writing"
+
+msgid "ovp_ERROR_OPEN_CRT"
+msgstr "(en) Unable to open the server certificate file for writing"
+
+msgid "ovp_ERROR_OPEN_KEY"
+msgstr "(en) Unable to open the server private key file for writing"
+
+msgid "ovp_ERROR_OPEN_DH"
+msgstr "(en) Unable to open the Diffie-Hellman parameters file for writing"
+
+msgid "ovp_ERROR_OPEN_TA"
+msgstr "(en) Unable to open the static shared key file for writing"
+
+msgid "ovp_START_AFTER_END"
+msgstr "(en) The last IP address must be greater than the first IP address"
+
+msgid "ovp_ADDR_IN_DHCP_RANGE"
+msgstr "(en) This IP address is inside the DHCP range"

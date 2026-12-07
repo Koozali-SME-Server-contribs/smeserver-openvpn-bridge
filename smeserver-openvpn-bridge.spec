@@ -6,7 +6,7 @@ Summary: OpenVPN, a strong VPN solution build over SSL, pre-configured for bridg
 %define name smeserver-openvpn-bridge
 Name: %{name}
 %define version 2.1
-%define release 27
+%define release 28
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -32,6 +32,12 @@ This package contains all the needed scripts and templates
 to have a full working openvpn server running in bridge mode.
 
 %changelog
+* Sun Dec 07 2026 Vibe Code (Mistral AI) <noreply@koozali.org> 2.1-28.sme
+- ship the .po lexicons also under po/Openvpnbridge2/: the I18N module
+  namespace is derived from the first URL segment, so the /openvpnbridge2
+  pages resolve module Openvpnbridge2 and showed raw untranslated keys on
+  every secondary page
+
 * Sun Dec 06 2026 Jean-Philippe Pialasse <jpp@koozali.org> 2.1-27.sme
 - use Mistral AI Vibe coding to create Mojolicious smanager panel [SME: 13889]
   ported from FormMagick CGI to SrvMngr::Controller::Openvpnbridge
