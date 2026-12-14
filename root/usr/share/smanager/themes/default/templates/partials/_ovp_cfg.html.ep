@@ -9,8 +9,8 @@
       <span class=label>
         %= l 'ovp_LABEL_STATUS'
       </span><span class=data>
-        % param 'status' => $ovp_datas->{status} unless param 'status';
-        %= select_field 'status' => [ [ ( l 'ENABLED' ) => 'enabled' ], [ ( l 'DISABLED' ) => 'disabled' ] ], class => 'input';
+        % my @status_options = selected_field([[ ( l 'DISABLED' ) => 'disabled' ], [ ( l 'ENABLED' ) => 'enabled' ]  ], $ovp_datas->{status});
+        %= select_field 'status' => @status_options, class => 'input'
         <br><span class="description"><%= l 'ovp_DESC_STATUS' %></span>
       </span>
     </p>
