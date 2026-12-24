@@ -314,3 +314,72 @@ msgstr "(en) Compression using LZO was a standard to ease vpn usage,but it is kn
 
 msgid "ovp_LABEL_COMP"
 msgstr "(en) LZO compression"
+
+msgid "ovp_TLS_MODE"
+msgstr "Mode TLS"
+
+msgid "ovp_TLS_AUTH"
+msgstr "TLS-Auth"
+
+msgid "ovp_TLS_CRYPT"
+msgstr "TLS-Crypt"
+
+msgid "ovp_DESC_TLS_MODE"
+msgstr "Sélectionnez le mode TLS pour cette connexion: tls-auth (défaut) ou tls-crypt (plus sécurisé)"
+
+msgid "ovp_LABEL_TLS_MODE"
+msgstr "Mode TLS"
+
+msgid "ovp_USER"
+msgstr "Utilisateur"
+
+msgid "ovp_DESC_USER"
+msgstr "Associer cette configuration VPN à un utilisateur système"
+
+msgid "ovp_PHPKI_CERT"
+msgstr "Certificat PHPKI"
+
+msgid "ovp_DESC_PHPKI_CERT"
+msgstr "Associer un certificat PHPKI existant à cette configuration VPN"
+
+msgid "ovp_NO_PHPKI_CERT"
+msgstr "Aucun certificat PHPKI"
+
+msgid "ovp_PHPKI_STATUS"
+msgstr "Statut PHPKI"
+
+msgid "ovp_PHPKI_AVAILABLE"
+msgstr "PHPKI est disponible"
+
+msgid "ovp_SHOW_CONFIG"
+msgstr "Voir Config"
+
+msgid "ovp_USER_PANEL_TITLE"
+msgstr "Configurations VPN utilisateur"
+
+msgid "ovp_USER_PANEL_LINK"
+msgstr "Mes configurations VPN"
+
+msgid "ovp_USER_CLIENTS_LIST"
+msgstr "Vos configurations client VPN"
+
+msgid "ovp_NO_CLIENTS"
+msgstr "Aucune configuration VPN associée à cet utilisateur"
+
+msgid "ovp_PHPKI_IMPORT_DESC"
+msgstr "PHPki est configuré sur ce serveur. Vous pouvez importer (ou créer) automatiquement le certificat serveur OpenVPN et générer une clé statique."
+
+msgid "ovp_IMPORT_FROM_PHPKI"
+msgstr "Importer depuis PHPki"
+
+msgid "ovp_PHPKI_IMPORT_ERROR"
+msgstr "Une erreur est survenue lors de l'importation des certificats depuis PHPki."
+
+msgid "ovp_PHPKI_CREATE_NEW"
+msgstr "Créer un nouveau certificat"
+
+msgid "ovp_PHPKI_NOT_AVAILABLE"
+msgstr "PHPki n'est pas disponible ou n'est pas configuré sur ce serveur."
+
+msgid "ovp_PHPKI_CREATE_ERROR"
+msgstr "Une erreur est survenue lors de la création du certificat dans PHPki."

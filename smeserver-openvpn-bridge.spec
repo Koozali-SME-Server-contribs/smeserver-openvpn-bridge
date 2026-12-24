@@ -6,7 +6,7 @@ Summary: OpenVPN, a strong VPN solution build over SSL, pre-configured for bridg
 %define name smeserver-openvpn-bridge
 Name: %{name}
 %define version 2.1
-%define release 28
+%define release 29
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -22,16 +22,37 @@ BuildRequires: smeserver-devtools
 Provides: perl(esmith::FormMagick::Panel::openvpnbridge)
 Requires: smeserver-base
 Requires: openvpn
+Requires: perl(esmith::PHPKI::OpenVPN)
 Requires: smeserver-bridge-interface
 Requires: perl(Net::OpenVPN::Manage)
 Obsoletes: smeserver-openvpn-bridge-fws
 Obsoletes: smeserver-openvpn-bridge.fws
+
+%package -n perl-esmith-PHPKI-OpenVPN
+Summary: Perl module for OpenVPN bridge PHPKI integration
+Group: Development/Libraries
+Requires: smeserver-phpki
+Requires: perl(esmith::PHPKI)
+
+%description -n perl-esmith-PHPKI-OpenVPN
+Perl module esmith::PHPKI::OpenVPN for OpenVPN bridge
+certificate management and client configuration generation.
 
 %description
 This package contains all the needed scripts and templates
 to have a full working openvpn server running in bridge mode.
 
 %changelog
+* Wed Dec 23 2026 Jean-Philippe Pialasse <jpp@koozali.org> 2.1-29.sme
+- add tls-crypt support with per-connection selection [SME: 13885]
+- add PHPKI integration with new sub-package perl-esmith-PHPKI-OpenVPN [SME: 13929]
+- add user association for VPN configurations [SME: 13930]
+- add independent user panel (Openvpnbridgeuser controller) [SME: 13930]
+  can display a full configuration including certificates if available
+- fix relative URLs in templates (openvpnbridge/config instead of /openvpnbridge/config)
+- fix few routes
+- create perl esmith::PHPKI::OpenVPN
+
 * Sun Dec 13 2026 Jean-Philippe Pialasse <jpp@koozali.org> 2.1-28.sme
 - cleanup remove sm1
 - fix access to status variable
@@ -350,6 +371,8 @@ perl createlinks
 %install
 /bin/rm -rf $RPM_BUILD_ROOT
 (cd root   ; /usr/bin/find . -depth -print | /bin/cpio -dump $RPM_BUILD_ROOT)
+# Separate the PHPKI module into its own package build root
+mkdir -p ${RPM_BUILD_ROOT}phpki/usr/share/perl5/vendor_perl/esmith/PHPKI
 /bin/rm -f %{name}-%{version}-filelist
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
   --dir /var/log/openvpn-bridge 'attr(0750,root,root)' \
@@ -359,13 +382,19 @@ perl createlinks
   --dir /etc/openvpn/bridge/etc 'attr(0755,root,root)' \
   --dir /etc/openvpn/bridge/tmp 'attr(0770,root,nobody)' \
   --file /usr/bin/ovpn-bridge-update-crl  'attr(0750,root,root)' \
+  | sed '\|perl5/vendor_perl/esmith/PHPKI|Id' \
   > %{name}-%{version}-filelist
 
 %files -f %{name}-%{version}-filelist
 %defattr(-,root,root)
 
+%files -n perl-esmith-PHPKI-OpenVPN
+%defattr(-,root,root)
+/usr/share/perl5/vendor_perl/esmith/PHPKI/OpenVPN.pm
+
 %clean 
 rm -rf $RPM_BUILD_ROOT
+rm -rf ${RPM_BUILD_ROOT}phpki
 
 %post
 if [ \! -c /etc/openvpn/bridge/dev/urandom ]; then

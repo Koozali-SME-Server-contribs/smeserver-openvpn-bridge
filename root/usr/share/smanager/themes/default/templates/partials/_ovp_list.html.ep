@@ -27,6 +27,12 @@
     <br></p>
 
   <p><span class=label>
+      %= l 'ovp_LABEL_TLS_MODE'
+    </span>
+    %= $ovp_datas->{tls_mode} eq 'tls-crypt' ? l('ovp_TLS_CRYPT') : l('ovp_TLS_AUTH')
+    <br></p>
+
+  <p><span class=label>
       %= l 'ovp_LABEL_CRT_STATUS'
     </span>
     % if ($ovp_datas->{crt_ok}) {
@@ -55,6 +61,14 @@
       %= $ovp_datas->{cipher}
     % }
     <br></p>
+
+  % if ($ovp_datas->{phpki_available}) {
+  <p><span class=label>
+      %= l 'ovp_PHPKI_STATUS'
+    </span>
+    <span class='ovp-ok'><%= l 'ovp_PHPKI_AVAILABLE' %></span>
+    <br></p>
+  % }
 
   <hr class='sectionbar'/>
 

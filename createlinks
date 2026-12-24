@@ -5,7 +5,7 @@ use esmith::Build::CreateLinks qw(:all);
 safe_symlink("restart", "root/etc/e-smith/events/openvpn-bridge-update/services2adjust/openvpn-bridge");
 safe_symlink("restart", "root/etc/e-smith/events/network-create/services2adjust/openvpn-bridge");
 safe_symlink("restart", "root/etc/e-smith/events/network-delete/services2adjust/openvpn-bridge");
-
+safe_symlink("/usr/share/smanager/lib/SrvMngr/I18N/po/Openvpnbridge","root/usr/share/smanager/lib/SrvMngr/I18N/po/Openvpnbridgevpn");
 
 panel_link("openvpnbridge", 'manager');
 
@@ -47,11 +47,8 @@ event_link("openvpn-bridge-jail", $event, "03");
 event_link("openvpn-bridge-update", $event, "60");
 #services we need to restart
 safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/openvpn-bridge");
-# for smeserver-manager
-safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/smanager");
-event_link("navigation2-conf", "$event", "80");
-event_link("routes2-conf", "$event", "80");
-event_link("locales2-conf", "$event", "80");
+# for smeserver-manager (SM2)
+safe_symlink("reload-or-restart", "root/etc/e-smith/events/$event/services2adjust/smanager");
 
 
 use esmith::Build::Backup qw(:all);

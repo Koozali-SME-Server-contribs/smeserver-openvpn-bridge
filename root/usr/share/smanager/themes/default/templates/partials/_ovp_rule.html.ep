@@ -2,7 +2,7 @@
 
   <p><%= l 'ovp_DESC_ADD_OR_MODIFY_PAGE' %><br></p>
 
-  %= form_for '/openvpnbridge2' => (method => 'POST') => begin
+  %= form_for '/openvpnbridge/config' => (method => 'POST') => begin
     %= hidden_field 'trt' => 'NRM'
     %= hidden_field 'form_action' => $ovp_datas->{action}
 
@@ -67,10 +67,38 @@
       </span>
     </p>
 
+    <p>
+      <span class=label>
+        %= l 'ovp_USER'
+      </span><span class=data>
+        % param 'user' => $ovp_datas->{user} unless param 'user';
+        % my @user_options = map { [ $_ => $_ ] } @{$ovp_datas->{sme_users}};
+        %= select_field 'user' => \@user_options, class => 'input';
+        <br><span class="description"><%= l 'ovp_DESC_USER' %></span>
+      </span>
+    </p>
+
+    % if ($ovp_datas->{phpki_available}) {
+    <p>
+      <span class=label>
+        %= l 'ovp_PHPKI_CERT'
+      </span><span class=data>
+        % param 'phpki_cert' => $ovp_datas->{phpki_cert} unless defined param 'phpki_cert';
+        % my @phpki_options = (
+        %     [ l('ovp_NO_PHPKI_CERT')    => '' ],
+        %     [ l('ovp_PHPKI_CREATE_NEW') => '__CREATE__' ],
+        % );
+        % push @phpki_options, map { [ $_ => $_ ] } @{$ovp_datas->{phpki_users} || []};
+        %= select_field 'phpki_cert' => \@phpki_options, class => 'input';
+        <br><span class="description"><%= l 'ovp_DESC_PHPKI_CERT' %></span>
+      </span>
+    </p>
+    % }
+
     %= submit_button l('SAVE'), class => 'action'
   % end
-
-  %= form_for 'openvpnbridge' => (method => 'GET') => begin
+  %= form_for '/openvpnbridge/config' => (method => 'GET') => begin
+    %= hidden_field 'trt' => 'RUL'
     %= submit_button l('BACK'), class => 'action'
   % end
 

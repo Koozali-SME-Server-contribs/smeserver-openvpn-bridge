@@ -2,7 +2,7 @@
 
   <p><%= $c->ovp_txt(l 'ovp_DESC_RULES_PAGE') %><br></p>
 
-  %= form_for '/openvpnbridge2' => (method => 'POST') => begin
+  %= form_for '/openvpnbridge/config' => (method => 'GET') => begin
     %= hidden_field 'trt' => 'NRM'
     %= submit_button l('ovp_DESC_ADD_RULE_BUTTON'), class => 'action'
   % end
@@ -24,25 +24,34 @@
           %= l 'ovp_GATEWAY_REDIRECTION'
         </th><th class='sme-border'>
           %= l 'ovp_ACCESS'
-        </th><th class='sme-border' colspan='2'>
+        </th><th class='sme-border'>
+          %= l 'ovp_USER'
+        </th><th class='sme-border' colspan='3'>
           %= l 'ACTION'
         </th>
       </tr>
       % foreach my $rule (@$rules) {
         % my $gw = ($rule->prop('redirectGW') || 'disabled') eq 'enabled' ? l('ovp_ENABLED') : l('ovp_DISABLED');
         % my $access = ($rule->prop('access') || 'allowed') eq 'allowed' ? l('ovp_ALLOWED') : l('ovp_DENIED');
+        % my $user = $rule->{user} || 'admin';
+        % my $tls_mode = $rule->{tlsMode} || 'tls-auth';
+        % my $phpki_cert = $rule->{phpkiCert} || '';
         <tr>
           %= t td => (class => 'sme-border') => $rule->key
           %= t td => (class => 'sme-border') => ($rule->prop('ip') || l('ovp_DYNAMIC'))
           %= t td => (class => 'sme-border') => ($rule->prop('comment') || '')
           %= t td => (class => 'sme-border') => $gw
           %= t td => (class => 'sme-border') => $access
+          %= t td => (class => 'sme-border') => $user
           % my $modify =
-          % "<a href='openvpnbridge2?CsrfDef=TOKEN&trt=NRM&action=modify&common_name=" . $rule->key . "'>" . l('MODIFY') . "</a>";
+          % "<a href='/smanager/openvpnbridge/config?CsrfDef=TOKEN&trt=NRM&action=modify&common_name=" . $rule->key . "'>" . l('MODIFY') . "</a>";
           <td class='sme-border'><%= $c->render_to_string(inline => $modify) %></td>
           % my $remove =
-          % "<a href='openvpnbridge2?CsrfDef=TOKEN&trt=REM&common_name=" . $rule->key . "'>" . l('REMOVE') . "</a>";
+          % "<a href='/smanager/openvpnbridge/config?CsrfDef=TOKEN&trt=REM&common_name=" . $rule->key . "'>" . l('REMOVE') . "</a>";
           <td class='sme-border'><%= $c->render_to_string(inline => $remove) %></td>
+            % my $show_conf =
+            % "<a href='/smanager/openvpnbridge/config?CsrfDef=TOKEN&trt=UCNF&common_name=" . $rule->key . "'>" . l('ovp_SHOW_CONFIG') . "</a>";
+            <td class='sme-border'><%= $c->render_to_string(inline => $show_conf) %></td>
         </tr>
       % }
   </tbody></table>

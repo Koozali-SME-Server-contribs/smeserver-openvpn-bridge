@@ -36,6 +36,8 @@
 	%= include 'partials/_ovp_crt'
     %} elsif ($ovp_datas->{trt} eq 'CNF') {
 	%= include 'partials/_ovp_conf'
+    %} elsif ($ovp_datas->{trt} eq 'UCNF') {
+	%= include 'partials/_ovp_disp_conf'
     %} else {
 	%= include 'partials/_ovp_list'
     %}

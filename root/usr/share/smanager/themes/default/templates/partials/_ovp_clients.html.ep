@@ -39,7 +39,7 @@
           %= t td => (class => 'sme-border') => $client->{received}
           %= t td => (class => 'sme-border') => $client->{since}
           % my $disconnect =
-          % "<a href='openvpnbridge2?CsrfDef=TOKEN&trt=DSC&common_name=" . $client->{cn} . "'>" . l('ovp_DISCONNECT') . "</a>";
+          % "<a href='openvpnbridge/config?CsrfDef=TOKEN&trt=DSC&common_name=" . $client->{cn} . "'>" . l('ovp_DISCONNECT') . "</a>";
           <td class='sme-border'><%= $c->render_to_string(inline => $disconnect) %></td>
         </tr>
       % }

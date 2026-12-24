@@ -2,7 +2,7 @@
 
   <p><%= l 'ovp_DESC_CONFIG_PAGE' %><br></p>
 
-  %= form_for '/openvpnbridge2' => (method => 'POST') => begin
+  %= form_for 'openvpnbridge/config' => (method => 'POST') => begin
     %= hidden_field 'trt' => 'CFG'
 
     <p>
@@ -42,6 +42,16 @@
         % param 'end_pool' => $ovp_datas->{end_pool} unless param 'end_pool';
         %= text_field 'end_pool', class => 'input';
         <br><span class="description"><%= l 'ovp_DESC_END_POOL' %></span>
+      </span>
+    </p>
+
+    <p>
+      <span class=label>
+        %= l 'ovp_LABEL_TLS_MODE'
+      </span><span class=data>
+        % param 'tls_mode' => $ovp_datas->{tls_mode} unless param 'tls_mode';
+        %= select_field 'tls_mode' => [ [ ( l 'ovp_TLS_AUTH' ) => 'tls-auth' ], [ ( l 'ovp_TLS_CRYPT' ) => 'tls-crypt' ] ], class => 'input';
+        <br><span class="description"><%= l 'ovp_DESC_TLS_MODE' %></span>
       </span>
     </p>
 

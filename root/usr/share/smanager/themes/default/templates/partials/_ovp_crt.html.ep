@@ -2,8 +2,15 @@
 
   <p><%= $c->ovp_txt(l 'ovp_DESC_CRT_CONFIG_PAGE') %><br></p>
 
-  %= form_for '/openvpnbridge2' => (method => 'POST') => begin
+  %= form_for '/openvpnbridge/config' => (method => 'POST') => begin
     %= hidden_field 'trt' => 'CRT'
+
+    % if ($ovp_datas->{phpki_avail}) {
+    <div class="sme-border" style="margin-bottom: 1em; padding: 0.8em;">
+        <p><%= l('ovp_PHPKI_IMPORT_DESC') %></p>
+        %= submit_button l('ovp_IMPORT_FROM_PHPKI'), name => 'import_phpki', value => '1', class => 'btn btn-default'
+    </div>
+    % }
 
     <p>
       <span class=label>

@@ -7,9 +7,16 @@ tls-server
 
 {
 
-$OUT .= "tls-auth priv/takey.pem 0\n" if 
-    (-e "/etc/openvpn/bridge/priv/takey.pem" && 
-    !-z "/etc/openvpn/bridge/priv/takey.pem");
+my $tls_mode = ${'openvpn-bridge'}{tlsMode} || 'tls-auth';
+
+if (-e "/etc/openvpn/bridge/priv/takey.pem" &&
+    !-z "/etc/openvpn/bridge/priv/takey.pem") {
+    if ($tls_mode eq 'tls-crypt') {
+        $OUT .= "tls-crypt priv/takey.pem\n";
+    } else {
+        $OUT .= "tls-auth priv/takey.pem 0\n";
+    }
+}
 
 }
 

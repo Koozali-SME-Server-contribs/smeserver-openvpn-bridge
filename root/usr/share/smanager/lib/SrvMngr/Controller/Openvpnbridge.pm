@@ -7,8 +7,8 @@ package SrvMngr::Controller::Openvpnbridge;
 #
 # name : openvpnbridge,  method : get,  url : /openvpnbridge,  ctlact : openvpnbridge#main
 # name : openvpnbridged, method : post, url : /openvpnbridge,  ctlact : openvpnbridge#do_display
-# name : openvpnbridger, method : get,  url : /openvpnbridge2, ctlact : openvpnbridge#do_display
-# name : openvpnbridgeu, method : post, url : /openvpnbridge2, ctlact : openvpnbridge#do_action
+# name : openvpnbridger, method : get,  url : /openvpnbridge/config, ctlact : openvpnbridge#do_display
+# name : openvpnbridgeu, method : post, url : /openvpnbridge/config, ctlact : openvpnbridge#do_action
 #
 # routes : end
 #----------------------------------------------------------------------
@@ -23,6 +23,10 @@ use esmith::ConfigDB::UTF8;
 use esmith::util;
 use Net::OpenVPN::Manage;
 use Net::IP;
+use esmith::PHPKI::OpenVPN;
+
+my $phpki = esmith::PHPKI::OpenVPN->new();
+my $phpki_available = $phpki->is_phpki_available();
 
 my $cdb;
 my $rdb;
@@ -33,6 +37,8 @@ our $privdir = '/etc/openvpn/bridge/priv';
 sub main {
     my $c         = shift;
     $c->app->log->info($c->log_req);
+    $phpki = esmith::PHPKI::OpenVPN->new();
+    $phpki_available = $phpki->is_phpki_available();
     my %ovp_datas = ();
     $cdb = esmith::ConfigDB::UTF8->open() || die "Couldn't open config DB\n";
     $rdb = esmith::ConfigDB::UTF8->open('openvpn-bridge')
@@ -46,6 +52,8 @@ sub main {
     ($ovp_datas{'crt_status'}, $ovp_datas{'crt_ok'}) = crt_status($c);
     $ovp_datas{'hmac'}       = get_current_hmac();
     $ovp_datas{'cipher'}     = get_current_cipher();
+    $ovp_datas{'tls_mode'}   = get_current_tls_mode();
+    $ovp_datas{'phpki_available'} = $phpki_available;
     $c->stash(title => $title, ovp_datas => \%ovp_datas);
     $c->render(template => 'openvpnbridge');
 } ## end sub main
@@ -53,8 +61,9 @@ sub main {
 sub do_display {
     my $c         = shift;
     $c->app->log->info($c->log_req);
-    my $trt       = ($c->param('trt') || 'LST');
-
+    my $trt       = $c->flash('trt') || $c->param('trt') || 'LST';
+    $phpki = esmith::PHPKI::OpenVPN->new();
+    $phpki_available = $phpki->is_phpki_available();
     return $c->main if $trt eq 'LST';
 
     my %ovp_datas = ();
@@ -63,6 +72,7 @@ sub do_display {
     $rdb = esmith::ConfigDB::UTF8->open('openvpn-bridge')
         || esmith::ConfigDB::UTF8->create('openvpn-bridge');
     $ovp_datas{'trt'} = $trt;
+    $ovp_datas{'phpki_available'} = $phpki_available;
 
     if ($trt eq 'CFG') {
         $ovp_datas{'status'}     = get_prop('status', 'disabled');
@@ -72,6 +82,7 @@ sub do_display {
         $ovp_datas{'hmac'}       = get_current_hmac();
         $ovp_datas{'cipher'}     = get_current_cipher();
         $ovp_datas{'comp'}       = get_prop('compLzo', 'disabled');
+        $ovp_datas{'tls_mode'}   = get_current_tls_mode();
     } ## end if ($trt eq 'CFG')
 
     if ($trt eq 'NRM') {
@@ -86,8 +97,30 @@ sub do_display {
                 $ovp_datas{'reserved_ip'}  = $rec->prop('ip')           || '';
                 $ovp_datas{'gw_redirect'}  = $rec->prop('redirectGW')   || 'disabled';
                 $ovp_datas{'access'}       = $rec->prop('access')       || 'allowed';
+                $ovp_datas{'tls_mode'}     = get_current_tls_mode();
+                $ovp_datas{'user'}         = $rec->prop('user')         || 'admin';
+                $ovp_datas{'phpki_cert'}   = $rec->prop('phpkiCert')    || '';
             } ## end if ($rec)
-        } ## end if ($ovp_datas{'action'...})
+        } ## end if ($ovp_datas{'action'}...)
+        else {
+            $ovp_datas{'tls_mode'} = get_current_tls_mode();
+            $ovp_datas{'user'}     = 'admin';
+            $ovp_datas{'phpki_cert'} = '';
+        }
+
+        # Load available PHPKI client/client-server certs if available
+        if ($phpki_available) {
+            $phpki = esmith::PHPKI::OpenVPN->new();
+            my $certs = $phpki->list_client_certs() || [];
+            $ovp_datas{'phpki_certs'} = $certs;
+            $ovp_datas{'phpki_users'} = $certs;
+        }
+        else {
+            $ovp_datas{'phpki_certs'} = [];
+            $ovp_datas{'phpki_users'} = [];
+        }
+        # Load SME users
+        $ovp_datas{'sme_users'} = get_sme_users();
     } ## end if ($trt eq 'NRM')
 
     if ($trt eq 'REM') {
@@ -101,7 +134,19 @@ sub do_display {
     } ## end if ($trt eq 'DSC')
 
     if ($trt eq 'RUL') {
-        $c->stash(rules => [ $rdb->get_all_by_prop(type => 'rule') ]);
+        my @rules = $rdb->get_all_by_prop(type => 'rule');
+        # Enrich rules with user and phpki cert info
+        for my $rule (@rules) {
+            $rule->{user} = $rule->prop('user') || 'admin';
+            $rule->{tlsMode} = get_current_tls_mode();
+            $rule->{phpkiCert} = $rule->prop('phpkiCert') || '';
+            $rule->{hasPhpkiCert} = 0;
+            if ($phpki_available && $rule->{phpkiCert}) {
+                $phpki = esmith::PHPKI::OpenVPN->new();
+                $rule->{hasPhpkiCert} = $phpki->has_user_cert($rule->{phpkiCert}) ? 1 : 0;
+            }
+        }
+        $c->stash(rules => \@rules);
     } ## end if ($trt eq 'RUL')
 
     if ($trt eq 'CLT') {
@@ -109,17 +154,25 @@ sub do_display {
     } ## end if ($trt eq 'CLT')
 
     if ($trt eq 'CRT') {
-        $ovp_datas{'crl_url'} = get_prop('CrlUrl', '');
-        $ovp_datas{'ca_pem'}  = read_pem($c, 'cacert.pem')  || '';
-        $ovp_datas{'crt_pem'} = read_pem($c, 'cert.pem')    || '';
-        $ovp_datas{'key_pem'} = read_pem($c, 'key.pem')     || '';
-        $ovp_datas{'dh_pem'}  = read_pem($c, 'dh.pem')      || '';
-        $ovp_datas{'ta_pem'}  = read_pem($c, 'takey.pem')   || '';
+        my $phpki = esmith::PHPKI::OpenVPN->new();
+        $ovp_datas{'phpki_avail'} = $phpki->is_phpki_available();
+        # do not overwrite if do_action prefill them with phpki
+        $ovp_datas{'crl_url'} //= get_prop('CrlUrl', '');
+        $ovp_datas{'ca_pem'}  //= read_pem($c, 'cacert.pem')  || '';
+        $ovp_datas{'crt_pem'} //= read_pem($c, 'cert.pem')    || '';
+        $ovp_datas{'key_pem'} //= read_pem($c, 'key.pem')     || '';
+        $ovp_datas{'dh_pem'}  //= read_pem($c, 'dh.pem')      || '';
+        $ovp_datas{'ta_pem'}  //= read_pem($c, 'takey.pem')   || '';
     } ## end if ($trt eq 'CRT')
 
     if ($trt eq 'CNF') {
         $ovp_datas{'conf'} = get_client_conf();
     } ## end if ($trt eq 'CNF')
+
+    if ($trt eq 'UCNF') {
+        $ovp_datas{'common_name'} = $c->param('common_name') || '';
+        $ovp_datas{'user_conf'} = get_user_client_conf($ovp_datas{'common_name'});
+    } ## end if ($trt eq 'UCNF')
 
     $c->stash(title => $title, ovp_datas => \%ovp_datas);
     $c->render(template => 'openvpnbridge');
@@ -164,6 +217,7 @@ sub do_action {
 
         if (!$result) {
             $result = $c->l('ovp_SUCCESS');
+            $c->flash( trt => 'RUL' );
         }
     } ## end if ($trt eq 'NRM')
 
@@ -178,6 +232,7 @@ sub do_action {
 
         if (!$result) {
             $result = $c->l('ovp_SUCCESS');
+            $c->flash( trt => 'RUL' );
         }
     } ## end if ($trt eq 'REM')
 
@@ -196,13 +251,39 @@ sub do_action {
     } ## end if ($trt eq 'DSC')
 
     if ($trt eq 'CRT') {
-        $res = write_pem($c);
-        $result .= $res unless $res eq 'OK';
+        my $import_data;
+        if ($c->param('import_phpki')) {
+            my $phpki  = esmith::PHPKI::OpenVPN->new();
+            my $bundle = $phpki->get_server_bundle(
+                cn          => 'openvpn',
+                cert_type   => 'vpn_server_ext',
+                auto_create => 1,
+            );
+
+            if ($bundle) {
+                $import_data = {
+                    ca_pem  => $bundle->{ca_cert}     || '',
+                    crt_pem => $bundle->{server_cert} || '',
+                    key_pem => $bundle->{server_key}  || '',
+                    dh_pem  => $bundle->{dh_params}   || '',
+                    ta_pem  => $bundle->{static_key}  || '',
+                    crl_url => $c->param('crl_url') || $bundle->{crl_url},
+                };
+            }
+            else {
+                $result .= $c->l('ovp_PHPKI_IMPORT_ERROR');
+            }
+        }
 
         if (!$result) {
-            $result = $c->l('ovp_SUCCESS');
+            $res = write_pem($c, $import_data);
+            $result .= $res unless $res eq 'OK';
+
+            if (!$result) {
+                $result = $c->l('ovp_SUCCESS');
+            }
         }
-    } ## end if ($trt eq 'CRT')
+    }
 
     if ($res ne 'OK') {
         $c->stash(error => $result);
@@ -212,6 +293,9 @@ sub do_action {
     my $message = "'Openvpnbridge' update ($trt) DONE";
     $c->app->log->info($message);
     $c->flash(success => $result);
+    if ($trt eq 'NRM' || $trt eq 'REM') {
+       return $c->redirect_to('/openvpnbridge/config?trt=RUL');
+    }
     $c->redirect_to('/openvpnbridge');
 } ## end sub do_action
 
@@ -244,6 +328,12 @@ sub get_ip_pool {
     my $end   = get_prop('endPool', '')   || "x.x.x.x";
     return "$start - $end";
 } ## end sub get_ip_pool
+
+#    return the current TLS mode (tls-auth or tls-crypt)
+sub get_current_tls_mode {
+    my $mode = get_prop('tlsMode', 'tls-auth');
+    return $mode eq 'tls-crypt' ? 'tls-crypt' : 'tls-auth';
+} ## end sub get_current_tls_mode
 
 #    return the status of the link as a localized string
 sub get_link_status {
@@ -346,6 +436,7 @@ sub apply_settings {
     $cdb->set_prop('openvpn-bridge', 'startPool', $c->param('start_pool'));
     $cdb->set_prop('openvpn-bridge', 'endPool',   $c->param('end_pool'));
     $cdb->set_prop('openvpn-bridge', 'compLzo',   $c->param('Compression'));
+    $cdb->set_prop('openvpn-bridge', 'tlsMode',   $c->param('tls_mode'));
 
     if ($c->param('hmac') eq 'SHA1') {
         my $tmpk = $cdb->get('openvpn-bridge');
@@ -375,7 +466,25 @@ sub create_or_modify_rule {
     my $ip                = $c->param('reserved_ip');
     my $gw_redirection    = $c->param('gw_redirection');
     my $access            = $c->param('access');
+    my $tls_mode          = $c->param('tls_mode') || get_current_tls_mode();
+    my $user              = $c->param('user') || 'admin';
+    my $phpki_cert        = $c->param('phpki_cert') || '';
     my $action            = $c->param('form_action') || 'create';
+
+    if ($phpki_cert eq '__CREATE__') {
+        my $phpki = esmith::PHPKI::OpenVPN->new();
+        return $c->l('ovp_PHPKI_NOT_AVAILABLE') unless $phpki->is_phpki_available();
+
+        if (!$phpki->has_user_cert($rule)) {
+            my $serial = $phpki->create_cert(
+                cn        => $rule,
+                cert_type => 'vpn_client_ext',
+                passwd    => '',
+            );
+            return $c->l('ovp_PHPKI_CREATE_ERROR') unless $serial;
+        }
+        $phpki_cert = $rule;
+    }
 
     if ($action eq 'create') {
         return $c->l('ovp_CN_CONFLICT') if $rdb->get($rule);
@@ -391,6 +500,8 @@ sub create_or_modify_rule {
                 redirectGW => $gw_redirection,
                 access     => $access,
                 type       => 'rule',
+                user       => $user,
+                phpkiCert  => $phpki_cert,
             }
         );
     } ## end if ($action eq 'create')
@@ -401,6 +512,8 @@ sub create_or_modify_rule {
         $rec_rule->set_prop('ip',         $ip);
         $rec_rule->set_prop('redirectGW', $gw_redirection);
         $rec_rule->set_prop('access',     $access);
+        $rec_rule->set_prop('user',       $user);
+        $rec_rule->set_prop('phpkiCert',  $phpki_cert);
     } ## end else [ if ($action eq 'create') ]
 
     if (system("/sbin/e-smith/signal-event", "openvpn-bridge-reload-ccd") != 0) {
@@ -435,14 +548,22 @@ sub disconnect_client {
 #    write the pem files posted from the certificates page
 #    and raise the update event, returns 'OK' or a localized error
 sub write_pem {
-    my ($c) = @_;
-    my $ca  = $c->param('ca_pem');
-    my $crt = $c->param('crt_pem');
-    my $key = $c->param('key_pem');
-    my $dh  = $c->param('dh_pem');
-    my $ta  = $c->param('ta_pem');
-    my $url = $c->param('crl_url') || '';
+    my ($c, $override) = @_;
+    $override ||= {};
 
+    my $ca  = exists $override->{ca_pem}  ? $override->{ca_pem}  : ($c->param('ca_pem')  // '');
+    my $crt = exists $override->{crt_pem} ? $override->{crt_pem} : ($c->param('crt_pem') // '');
+    my $key = exists $override->{key_pem} ? $override->{key_pem} : ($c->param('key_pem') // '');
+    my $dh  = exists $override->{dh_pem}  ? $override->{dh_pem}  : ($c->param('dh_pem')  // '');
+    my $ta  = exists $override->{ta_pem}  ? $override->{ta_pem}  : ($c->param('ta_pem')  // '');
+    my $url = exists $override->{crl_url} ? $override->{crl_url} : ($c->param('crl_url') // '');
+
+    # Normalisation des fins de ligne CRLF -> LF et nettoyage des espaces superflus
+    for my $pem ($ca, $crt, $key, $dh, $ta) {
+        $pem =~ s/\r\n?/\n/g;       # Convertit CRLF (\r\n) et vieux CR (\r) en LF (\n)
+        $pem =~ s/\A\s+|\s+\z//g;   # Supprime les lignes vides avant/après le bloc PEM
+        $pem .= "\n" if length $pem; # Garantit un saut de ligne final propre
+    }
     unless ($url =~ /^(http:\/\/)|(https:\/\/)/) {
         return $c->l('ovp_NOT_A_VALID_URL', $url);
     } ## end unless ($url =~ /^(http:\/\/)|(https:\/\/)/)
@@ -532,6 +653,7 @@ sub get_client_conf {
     my $tunmtu   = get_prop('tunMtu', '');
     my $cipher   = get_prop('Cipher', '');
     my $hmac     = get_prop('HMAC', '');
+    my $tls_mode = get_current_tls_mode();
 
     if ($proto eq 'tcp-client') {
         $mtutest  = 'disabled';
@@ -547,8 +669,13 @@ sub get_client_conf {
     $fic .= "# passtos\n";
     $fic .= "remote " . $cdb->get('SystemName')->value . "." . $cdb->get('DomainName')->value . "\n\n";
     $fic .= "tls-client\n";
-    $fic .= "tls-auth takey.pem 1\n"
-        if ((-e "$privdir/takey.pem") && (!-z "$privdir/takey.pem"));
+    if ($tls_mode eq 'tls-crypt') {
+        $fic .= "tls-crypt takey.pem\n"
+            if ((-e "$privdir/takey.pem") && (!-z "$privdir/takey.pem"));
+    } else {
+        $fic .= "tls-auth takey.pem 1\n"
+            if ((-e "$privdir/takey.pem") && (!-z "$privdir/takey.pem"));
+    }
     $fic .= "remote-cert-tls server\n\n";
     $fic .= "cipher $cipher\n" if (($cipher ne '') && ($cipher ne 'auto'));
     $fic .= "auth $hmac\n"     if (($hmac ne '')   && ($hmac ne 'auto'));
@@ -591,12 +718,54 @@ sub get_client_conf {
 
     if ((-e "$privdir/takey.pem") && (!-z "$privdir/takey.pem")) {
         $fic .= "\n# Shared TLS key\n";
-        $fic .= "<tls-auth>\n";
-        $fic .= read_pem(undef, 'takey.pem') . "\n";
-        $fic .= "</tls-auth>\n";
+        if ($tls_mode eq 'tls-crypt') {
+            $fic .= "<tls-crypt>\n";
+            $fic .= read_pem(undef, 'takey.pem') . "\n";
+            $fic .= "</tls-crypt>\n";
+        } else {
+            $fic .= "<tls-auth>\n";
+            $fic .= read_pem(undef, 'takey.pem') . "\n";
+            $fic .= "</tls-auth>\n";
+        }
     } ## end if ((-e "$privdir/takey.pem") && (!-z "$privdir/takey.pem"))
     return $fic;
 } ## end sub get_client_conf
+
+#    return a client configuration file for a specific user/rule
+sub get_user_client_conf {
+    my ($common_name) = @_;
+    my $rec = $rdb->get($common_name);
+    return "Rule not found: $common_name\n" unless $rec;
+    
+    my $tls_mode = get_current_tls_mode(); 
+    my $phpki_cert = $rec->prop('phpkiCert') || '';
+    
+    # If phpki is available and a cert is associated, use phpki to generate config
+    if ($phpki_available && $phpki_cert) {
+        $phpki = esmith::PHPKI::OpenVPN->new();
+        my $conf = $phpki->get_client_config(user => $phpki_cert, tls_mode => $tls_mode);
+        return $conf if $conf;
+    }
+    
+    # Fallback to generic client config
+    return get_client_conf();
+} ## end sub get_user_client_conf
+
+#    Get list of SME users
+sub get_sme_users {
+    my @users;
+    my $udb = esmith::ConfigDB::UTF8->open('users');
+    return ['admin'] unless $udb;
+    for my $record ($udb->get_all) {
+        my $type = $record->type || '';
+        # Include standard users and the special 'admin' user
+        next unless $type eq 'user' || $record->key eq 'admin';
+        push @users, $record->key;
+    }
+    # Always include admin as fallback
+    push @users, 'admin' unless grep { $_ eq 'admin' } @users;
+    return \@users;
+} ## end sub get_sme_users
 
 #    validations
 
