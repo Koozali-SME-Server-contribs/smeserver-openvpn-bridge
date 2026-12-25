@@ -6,7 +6,7 @@ Summary: OpenVPN, a strong VPN solution build over SSL, pre-configured for bridg
 %define name smeserver-openvpn-bridge
 Name: %{name}
 %define version 2.1
-%define release 29
+%define release 30
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -43,6 +43,9 @@ This package contains all the needed scripts and templates
 to have a full working openvpn server running in bridge mode.
 
 %changelog
+* Fri Dec 25 2026 Jean-Philippe Pialasse <jpp@koozali.org> 2.1-30.sme
+- fix date display [SME: 10913]
+
 * Wed Dec 23 2026 Jean-Philippe Pialasse <jpp@koozali.org> 2.1-29.sme
 - add tls-crypt support with per-connection selection [SME: 13885]
 - add PHPKI integration with new sub-package perl-esmith-PHPKI-OpenVPN [SME: 13929]

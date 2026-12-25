@@ -2,7 +2,7 @@
 
   <p><%= l 'ovp_DESC_CONFIG_PAGE' %><br></p>
 
-  %= form_for 'openvpnbridge/config' => (method => 'POST') => begin
+  %= form_for '/openvpnbridge/config' => (method => 'POST') => begin
     %= hidden_field 'trt' => 'CFG'
 
     <p>
